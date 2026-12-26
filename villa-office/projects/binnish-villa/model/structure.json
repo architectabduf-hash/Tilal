@@ -1003,7 +1003,39 @@
    0.8
   ],
   "replacement": 1.0,
-  "status": "assumed: يحسمها تقرير التربة"
+  "status": "assumed: يحسمها تقرير التربة",
+  "recesses": [
+   {
+    "rect": [
+     53.65,
+     26.05,
+     0.95,
+     0.95
+    ],
+    "depth": 0.1,
+    "thicken_below": 0.1
+   },
+   {
+    "kind": "channel",
+    "path": [
+     [
+      54.6,
+      26.85
+     ],
+     [
+      55.295,
+      26.85
+     ],
+     [
+      55.295,
+      28.0
+     ]
+    ],
+    "w": 0.15,
+    "depth": 0.1,
+    "thicken_below": 0.1
+   }
+  ]
  },
  "services": {
   "roof_drains": [
@@ -1188,7 +1220,18 @@
     ],
     "exit_invert": -0.25,
     "soil_exit_invert": -0.4,
-    "bypass_to": "MH1"
+    "bypass_to": "MH1",
+    "access": {
+     "face": "east",
+     "size": [
+      0.2,
+      0.6
+     ],
+     "z": [
+      0.1,
+      0.7
+     ]
+    }
    },
    {
     "shaft": "m2",
@@ -1197,11 +1240,11 @@
      28.23
     ],
     "stack": [
-     55.375,
+     55.295,
      28.12
     ],
     "soil_stack": [
-     55.375,
+     55.435,
      28.3
     ],
     "d": 0.075,
@@ -1229,7 +1272,23 @@
       53.95,
       28.55
      ]
-    ]
+    ],
+    "access": {
+     "face": "south",
+     "x": [
+      55.27,
+      55.47
+     ],
+     "size": [
+      0.2,
+      0.6
+     ],
+     "z": [
+      0.1,
+      0.7
+     ],
+     "floor": "G"
+    }
    }
   ],
   "sewer": {
@@ -1343,6 +1402,204 @@
     }
    ],
    "outfall": null
-  }
+  },
+  "branches": [
+   {
+    "id": "mbath-wc",
+    "floor": "F",
+    "type": "soil",
+    "shaft": "m1",
+    "outlet": [
+     52.93,
+     32.25
+    ],
+    "length": 2.6,
+    "d": 0.11,
+    "slope": 0.02,
+    "zone": "تحت بلاطة الأول"
+   },
+   {
+    "id": "mbath-basin",
+    "floor": "F",
+    "type": "grey",
+    "shaft": "m1",
+    "outlet": [
+     54.0,
+     33.16
+    ],
+    "length": 2.6,
+    "d": 0.05,
+    "slope": 0.02,
+    "zone": "تحت بلاطة الأول"
+   },
+   {
+    "id": "mbath-shower",
+    "floor": "F",
+    "type": "grey",
+    "shaft": "m1",
+    "outlet": [
+     53.3,
+     34.25
+    ],
+    "length": 0.8,
+    "d": 0.05,
+    "slope": 0.02,
+    "zone": "تحت بلاطة الأول"
+   },
+   {
+    "id": "wash-basin",
+    "floor": "G",
+    "type": "grey",
+    "shaft": "m1",
+    "outlet": [
+     54.0,
+     32.6
+    ],
+    "length": 3.1,
+    "d": 0.05,
+    "slope": 0.02,
+    "zone": "مجرى أعلى اللبشة وطبقة التشطيب"
+   },
+   {
+    "id": "wcG-wc",
+    "floor": "G",
+    "type": "soil",
+    "shaft": "m1",
+    "outlet": [
+     53.95,
+     34.11
+    ],
+    "length": 1.8,
+    "d": 0.11,
+    "slope": 0.02,
+    "zone": "تحت بلاطة اللبشة"
+   },
+   {
+    "id": "bath2-wc",
+    "floor": "F",
+    "type": "soil",
+    "shaft": "m2",
+    "outlet": [
+     53.98,
+     29.58
+    ],
+    "length": 2.8,
+    "d": 0.11,
+    "slope": 0.02,
+    "zone": "تحت بلاطة الأول"
+   },
+   {
+    "id": "bath2-shower",
+    "floor": "F",
+    "type": "grey",
+    "shaft": "m2",
+    "outlet": [
+     55.0,
+     29.2
+    ],
+    "length": 1.4,
+    "d": 0.05,
+    "slope": 0.02,
+    "zone": "تحت بلاطة الأول"
+   },
+   {
+    "id": "bath2-basin",
+    "floor": "F",
+    "type": "grey",
+    "shaft": "m2",
+    "outlet": [
+     54.95,
+     28.3
+    ],
+    "length": 0.6,
+    "d": 0.05,
+    "slope": 0.02,
+    "zone": "تحت بلاطة الأول"
+   },
+   {
+    "id": "bath3-wc",
+    "floor": "F",
+    "type": "soil",
+    "shaft": "m2",
+    "outlet": [
+     55.01,
+     27.58
+    ],
+    "length": 1.2,
+    "d": 0.11,
+    "slope": 0.02,
+    "zone": "تحت بلاطة الأول"
+   },
+   {
+    "id": "bath3-shower",
+    "floor": "F",
+    "type": "grey",
+    "shaft": "m2",
+    "outlet": [
+     54.0,
+     27.4
+    ],
+    "length": 2.0,
+    "d": 0.05,
+    "slope": 0.02,
+    "zone": "تحت بلاطة الأول"
+   },
+   {
+    "id": "bath3-basin",
+    "floor": "F",
+    "type": "grey",
+    "shaft": "m2",
+    "outlet": [
+     55.3,
+     26.3
+    ],
+    "length": 1.9,
+    "d": 0.05,
+    "slope": 0.02,
+    "zone": "تحت بلاطة الأول"
+   },
+   {
+    "id": "bathG-wc",
+    "floor": "G",
+    "type": "soil",
+    "shaft": "m2",
+    "outlet": [
+     55.01,
+     26.28
+    ],
+    "length": 2.5,
+    "d": 0.11,
+    "slope": 0.02,
+    "zone": "تحت بلاطة اللبشة"
+   },
+   {
+    "id": "bathG-shower",
+    "floor": "G",
+    "type": "grey",
+    "shaft": "m2",
+    "outlet": [
+     54.12,
+     26.52
+    ],
+    "length": 2.8,
+    "d": 0.05,
+    "slope": 0.02,
+    "zone": "مجرى أعلى اللبشة وطبقة التشطيب"
+   },
+   {
+    "id": "bathG-basin",
+    "floor": "G",
+    "type": "grey",
+    "shaft": "m2",
+    "outlet": [
+     54.9,
+     28.2
+    ],
+    "length": 0.5,
+    "d": 0.05,
+    "slope": 0.02,
+    "zone": "فوق الأرضية"
+   }
+  ]
  }
 }
