@@ -3,7 +3,7 @@
   "camera": "arrival",
   "name": "الوصول من الغرب",
   "path": "renders/base/arrival.png",
-  "model_hash": "9607cc4ecbaa",
+  "model_hash": "44e83fb30848",
   "sun_altitude": 47.0,
   "mood": "day"
  },
@@ -11,56 +11,8 @@
   "camera": "hero",
   "name": "الدرجات الثلاث من الجنوب الغربي",
   "path": "renders/base/hero.png",
-  "model_hash": "9607cc4ecbaa",
+  "model_hash": "44e83fb30848",
   "sun_altitude": 48.7,
-  "mood": "day"
- },
- {
-  "camera": "garden",
-  "name": "من الحديقة، جنوب شرق",
-  "path": "renders/base/garden.png",
-  "model_hash": "9607cc4ecbaa",
-  "sun_altitude": 53.2,
-  "mood": "day"
- },
- {
-  "camera": "pool",
-  "name": "من المسبح عند الغروب",
-  "path": "renders/base/pool.png",
-  "model_hash": "9607cc4ecbaa",
-  "sun_altitude": -2.0,
-  "mood": "dusk"
- },
- {
-  "camera": "entrance",
-  "name": "المدخل عن قرب",
-  "path": "renders/base/entrance.png",
-  "model_hash": "9607cc4ecbaa",
-  "sun_altitude": 16.8,
-  "mood": "golden"
- },
- {
-  "camera": "north",
-  "name": "قنديل الدرج من الشمال",
-  "path": "renders/base/north.png",
-  "model_hash": "9607cc4ecbaa",
-  "sun_altitude": -4.1,
-  "mood": "dusk"
- },
- {
-  "camera": "aerial",
-  "name": "جوية: البيت والمسبح والبستان",
-  "path": "renders/base/aerial.png",
-  "model_hash": "9607cc4ecbaa",
-  "sun_altitude": 43.2,
-  "mood": "day"
- },
- {
-  "camera": "top",
-  "name": "لقطة علوية",
-  "path": "renders/base/top.png",
-  "model_hash": "9607cc4ecbaa",
-  "sun_altitude": 53.9,
   "mood": "day"
  }
 ]
