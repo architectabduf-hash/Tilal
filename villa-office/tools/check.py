@@ -4,6 +4,24 @@ from shapely.geometry import LineString, MultiPoint, Point, Polygon, box
 from shapely.ops import unary_union
 from vlib import *
 
+
+def bath_passage(g, r, ops):
+    """Widest person (circle diameter) that can go from a door to every fixture; 0 if even 0.4 m fails."""
+    F = [(q["kind"], box(q["rect"][0], q["rect"][1], q["rect"][0] + q["rect"][2], q["rect"][1] + q["rect"][3])) for q in r.get("furniture", [])]
+    doors = [LineString([o["a"], o["b"]]).centroid for o in ops
+             if o["kind"] in ("door", "open", "slide") and LineString([o["a"], o["b"]]).distance(g) < .25]
+    use = [q for k, q in F if k in ("wc", "basin", "sink", "shower", "tub")]
+    if not doors or not use:
+        return 1
+    free = g.difference(unary_union([q for _, q in F]))
+    for cm in range(90, 39, -5):
+        rad = cm / 200
+        for p in polys(free.buffer(-rad + .005)):
+            if any(p.distance(d) < rad + .2 for d in doors) and all(p.distance(q) < rad + .08 for q in use):
+                return cm / 100
+    return 0
+
+
 # type: (min area m2, min clear width m, needs a window)
 ROOM_MIN = {
     "majlis": (20, 4.0, True), "living": (20, 4.0, True), "dining": (12, 3.0, True),
@@ -168,6 +186,11 @@ def run(m, stage="design"):
                     add("ERROR", "DAYLIGHT", "architect", f"{f['name']}: {r['name']} بدون نافذة خارجية")
                 elif need and win[r["id"]] < 0.1 * g.area:
                     add("WARN", "DAYLIGHT", "architect", f"{f['name']}: زجاج {r['name']} {100*win[r['id']]/g.area:.0f}% من أرضيته (أقل من 10%)")
+            if r["type"] in ("bath", "wc"):
+                w = bath_passage(g, r, ops)
+                if w < .7:
+                    add("ERROR" if w < .55 else "WARN", "BATH-CLEAR", "architect",
+                        f"{f['name']}: {r['name']} الممر من الباب إلى الأجهزة {w:.2f}م فقط (المطلوب 0.70م)" if w else f"{f['name']}: {r['name']} جهاز لا يمكن الوصول إليه من الباب")
             for t in r.get("furniture", []):
                 x, y, w, h = t["rect"]
                 if not g.buffer(0.03).contains(box(x, y, x + w, y + h)):

@@ -24,6 +24,13 @@ def drop(m, i):
         f["openings"] = [o for o in f["openings"] if o["id"] != i]
 
 
+def narrow_bath(m):
+    """Fill the middle of the first bathroom, leaving slits around the fixture."""
+    r = next(r for f in m["plan"]["floors"] for r in f["rooms"] if r["type"] == "bath" and "rect" in r)
+    x, y, w, h = r["rect"]
+    r["furniture"] = [dict(kind="tub", rect=[x + .55, y + .55, w - 1.1, h - 1.1])]
+
+
 CASES = {
     None: lambda m: None,
     "SETBACK": lambda m: m["site"]["edges"][0].update(setback=6),
@@ -41,6 +48,7 @@ CASES = {
     "TREE": lambda m: m["landscape"]["trees"][0].update(x=12, y=25),
     "MATERIAL": lambda m: m["facade"]["features"][0].update(mat="marble"),
     "SHEAR-OPENING": lambda m: m["structure"].update(shear_walls=[dict(id="X", rect=[o["a"][0], o["a"][1] - .1, 1, .2], floors=["G"]) for o in m["plan"]["floors"][0]["openings"]]),
+    "BATH-CLEAR": lambda m: narrow_bath(m),
     "WET-SIDE": lambda m: m["site"]["rules"].update(wet_avoid=["north", "east", "south", "west"]),
     "ROOM-MIN": lambda m: m["site"]["rules"].update(client_min=dict(majlis=dict(area=90, width=4))),
     "WINDOW-SIDE": lambda m: m["site"]["rules"].update(window_prefer=dict(side="west", share=1)),
