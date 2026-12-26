@@ -18,12 +18,12 @@
 **غرفة** `{id, name, type, rect|poly, outdoor?, furniture?, label?}`. المعرّف فريد في المشروع كله.
 الأنواع: `majlis living dining kitchen bedroom master office maid bath wc dressing laundry store corridor entrance stair lift garage void terrace`.
 - `void` فراغ علوي بلا أرضية. `outdoor: true` للشرفات والتراسات (`guard: false` لإلغاء الدرابزين).
-- `stair`: الحقل `stair: "u"|"straight"|"spiral"`، و`flip: true` لعكس جهة البداية (البداية عند أصغر إحداثي للبعد الأطول). للحلزوني: `spiral: {c:[x,y], d: القطر الخارجي, inner: نصف القطر الداخلي, start: زاوية البداية من +x عكس الساعة, sweep: زاوية الدوران (سالبة مع الساعة)}`، و`mat` للخامة. فتحة البلاطة تُقص آلياً. الغرفة نفسها يجب أن تتطابق في الطوابق، ويمكن أن تكون أكبر من الدرج.
+- `stair`: الحقل `stair: "u"|"straight"|"spiral"`، و`flip: true` لعكس جهة البداية (البداية عند أصغر إحداثي للبعد الأطول). للحلزوني: `spiral: {c:[x,y], d: القطر الخارجي, inner: نصف القطر الداخلي, start: زاوية البداية من +x عكس الساعة, sweep: زاوية الدوران (سالبة مع الساعة)}`، و`mat` للخامة. فتحة البلاطة تُقص آلياً. طابق الوصول يلزمه `landing: {z, t, poly, guard:{h, lines:[[[x,y],…]]}}`: البسطة والحاجز، وتُفتح عندها الخلية كلها عدا البسطة، وغيابهما خطأ. الغرفة نفسها يجب أن تتطابق في الطوابق، ويمكن أن تكون أكبر من الدرج.
 - `garage`: الحقل `ramp` يصف حل فرق المنسوب.
 
-**فتحة** `{id, kind, a, b, sill?, head?}`: قطعة من محور الجدار. الأنواع `door window slide open garage`. القيم الافتراضية للجلسة 0.9 للنافذة و0 لغيرها، والعتبة 2.4 من أرضية الطابق، ويجب أن تقل عن `h-0.2`. `panel` عرض تقسيمة الزجاج.
+**فتحة** `{id, kind, a, b, sill?, head?}`: قطعة من محور الجدار. الأنواع `door window slide open garage`. القيم الافتراضية للجلسة 0.9 للنافذة و0 لغيرها، والعتبة 2.4 من أرضية الطابق، ويجب أن تقل عن `h-0.2`. `panel` عرض تقسيمة الزجاج. `into` معرّف الغرفة التي يفتح الباب نحوها، و`finish: "frosted"` زجاج مصنفر، و`infill: "louvre"` شرائح تهوية بدل الزجاج.
 
-**أثاث** `{kind, rect, face: down|up|left|right}` و`face` جهة مقدمة القطعة: (الفحص يقيس الممر من باب الحمام إلى كل جهاز: أقل من 0.70م تنبيه، وأقل من 0.55م خطأ) `bed sofa table counter island wardrobe desk hob basin sink wc tub shower rug tv plant car`.
+**أثاث** `{kind, rect, face: down|up|left|right}` و`face` جهة مقدمة القطعة: (الفحص يقيس الممر من باب الحمام إلى كل جهاز: أقل من 0.70م تنبيه، وأقل من 0.55م خطأ) `bed sofa table counter island wardrobe desk hob basin sink wc tub shower rug tv plant car fridge oven washer dryer shaft`.
 
 ## structure.json
 `system` · `columns`: `{id, x, y, w, d, floors:[…], exposed?, transfer?}` · `beams`: `{from, to, floor, depth, w}` · `cantilevers`: `{floor, length, solution}` حيث floor هو الطابق البارز · `shear_walls`: `{id, rect, dir, floors, t, note?}` جدران قص تُرسم في لوحات الأعمدة، والفتحة التي تقطع جداراً بلا `note` خطأ.

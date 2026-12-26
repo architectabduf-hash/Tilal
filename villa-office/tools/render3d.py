@@ -11,7 +11,8 @@ from shapely import constrained_delaunay_triangles
 from vlib import *
 
 FURN_H = {"bed": .55, "sofa": .45, "table": .75, "counter": .9, "island": .9, "wardrobe": 2.4, "desk": .75,
-          "hob": .92, "basin": .85, "sink": .9, "wc": .42, "tub": .55, "shower": .05, "rug": .02, "tv": .5, "car": 1.35, "plant": 1.2}
+          "hob": .92, "basin": .85, "sink": .9, "wc": .42, "tub": .55, "shower": .05, "rug": .02, "tv": .5, "car": 1.35, "plant": 1.2,
+          "fridge": 1.9, "oven": .9, "washer": .86, "dryer": .86, "shaft": 2.8}
 
 
 def lin(h):

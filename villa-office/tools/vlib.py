@@ -27,7 +27,7 @@ DEFAULT_MATS = {
     "slab": "#d9d4c9", "plinth": "#b9b1a3", "metal": "#4a4845", "stone": "#c9b596",
     "guard": "#bcd0d4", "paving": "#d8cfbf", "lawn": "#8fa56b", "bed": "#7c8b5a",
     "water": "#4fa6b5", "pool": "#8fcbd2", "boundary": "#ded6c7", "ground": "#cbbd9f",
-    "road": "#77777a", "column": "#d9d4c9",
+    "road": "#77777a", "column": "#d9d4c9", "frosted": "#dde6e6",
 }
 
 
@@ -129,7 +129,9 @@ def stair_hole(m, f):
     out = []
     for r in rooms(f):
         if r["type"] == "stair":
-            if r.get("stair") == "spiral":
+            if "landing" in r:  # the whole cell is open except the arrival landing
+                out.append(net(m, f, r).difference(Polygon(r["landing"]["poly"])))
+            elif r.get("stair") == "spiral":
                 cx, cy, R, *_ = spiral(r)
                 out.append(Point(cx, cy).buffer(R, 24).intersection(net(m, f, r)))
             else:
@@ -260,9 +262,13 @@ def solids(m):
             L = line.length
             if q["kind"] in ("door", "garage"):
                 add(line.buffer(0.03, cap_style="flat"), z0, z1,
-                    q.get("mat", "wood" if q["kind"] == "door" else "metal"), "door")
+                    "frosted" if q.get("finish") == "frosted" else q.get("mat", "wood" if q["kind"] == "door" else "metal"), "door")
                 continue
-            add(line.buffer(0.015, cap_style="flat"), z0, z1, "glass", "glass")
+            if q.get("infill") == "louvre":
+                for k in range(max(1, int((z1 - z0) / .12))):
+                    add(line.buffer(0.04, cap_style="flat"), z0 + .12 * k + .03, z0 + .12 * k + .07, q.get("mat", "frame"), "frame")
+            else:
+                add(line.buffer(0.015, cap_style="flat"), z0, z1, "frosted" if q.get("finish") == "frosted" else "glass", "glass")
             n = max(1, round(L / q.get("panel", 1.5)))
             for k in range(n + 1):
                 s = min(max(k * L / n, 0.03), L - 0.03)
@@ -271,6 +277,11 @@ def solids(m):
             for zz in (z0, z1 - 0.05):
                 add(line.buffer(0.04, cap_style="flat"), zz, zz + 0.05, "frame", "frame")
         for r in rooms(f):
+            if "landing" in r:
+                q = r["landing"]
+                add(Polygon(q["poly"]).difference(voids(f)), z - q.get("t", SLAB), z, r.get("mat", "slab"), "inner")
+                for ln in q.get("guard", {}).get("lines", []):
+                    add(LineString(ln).buffer(.02, cap_style="flat"), z, z + q["guard"].get("h", 1.1), "guard", "guard")
             if r["type"] == "stair" and r.get("stair") == "spiral" and i + 1 < len(fl):
                 cx, cy, R, r0, a0, sw = spiral(r)
                 n = risers(f["h"])

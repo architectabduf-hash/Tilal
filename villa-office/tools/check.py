@@ -222,6 +222,20 @@ def run(m, stage="design"):
                                 shape(r).intersection(shape(q)).area > 1:
                             add("WARN", "WET", "architect", f"{r['name']} ({f['name']}) فوق {q['name']} — يلزم عزل ومسار صرف مدروس")
         for r in rs:
+            if r["type"] == "stair" and r.get("stair") == "spiral" and i:
+                sev, L = "WARN" if stage == "concept" else "ERROR", r.get("landing")
+                if not L:
+                    add(sev, "LANDING", "architect", f"{f['name']}: وصول {r['name']} بلا بسطة محددة ولا حاجز حول الفتحة (`landing`)")
+                else:
+                    lines = L.get("guard", {}).get("lines", [])
+                    if not lines or L["guard"].get("h", 0) < 1.1 - 1e-6:
+                        add(sev, "LANDING", "architect", f"{r['name']}: حاجز الفتحة العلوية غائب أو أقل من 1.10م")
+                    safe = unary_union([Polygon(L["poly"]).buffer(.15)] + [LineString(q).buffer(.15) for q in lines])
+                    for o in ops:
+                        e = LineString([o["a"], o["b"]])
+                        gap = e.difference(safe).length if o["kind"] == "open" and shape(r).buffer(.02).contains(e) else 0
+                        if gap > .12:
+                            add(sev, "LANDING", "architect", f"{r['name']}: {gap:.2f}م من الفتحة {o['id']} مفتوحة على سقوط بلا حاجز")
             if r["type"] == "stair" and i + 1 < len(fl):
                 g = net(m, f, r)
                 n = math.ceil(f["h"] / 0.175)

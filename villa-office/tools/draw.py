@@ -147,6 +147,11 @@ def symbol(s, t):
         s.poly(B, "none" if k == "rug" else "#f7f4ee", stroke=LIGHT if k == "rug" else MID, sw=1)
         if k == "wardrobe":
             s.line((x, y), (x + w, y + h), LIGHT, 1)
+        if k == "shaft":
+            s.line((x, y), (x + w, y + h), MID, 1)
+            s.line((x, y + h), (x + w, y), MID, 1)
+        elif k in ("fridge", "oven", "washer", "dryer"):
+            s.text(x + w / 2, y + h / 2, {"fridge": "ثلاجة", "oven": "فرن", "washer": "غسالة", "dryer": "مجفف"}[k], 8, MID, halo="#fff")
 
 
 def stairs(s, m, f, r, has_up):
@@ -171,6 +176,8 @@ def stairs(s, m, f, r, has_up):
         s.circle(cx, cy, r0, INK if r0 <= .2 else "#fff", INK, 1.2)
         w = r0 + (R - r0) * .6
         pts = [at(q / 40, w) for q in range(1, 38 if abs(sw) <= 330 else int(38 * 330 / abs(sw)))]
+        if not has_up:  # seen from the arrival floor the arrow runs down
+            pts = pts[:5:-1] if "landing" in r else pts[::-1]
         for a, b in zip(pts, pts[1:]):
             s.line(a, b, INK, 1)
         s.circle(*pts[0], .06, INK)
@@ -178,7 +185,17 @@ def stairs(s, m, f, r, has_up):
         q = math.dist(pts[-2], pts[-1])
         dx, dy = (qx - px) / q, (qy - py) / q
         s.poly(Polygon([(qx + dx * .2, qy + dy * .2), (qx - dy * .1, qy + dx * .1), (qx + dy * .1, qy - dx * .1)]), INK)
-        s.text(*at(-.06, R * .75), "صعود" if has_up else "نزول", 10, MID, halo="#fff")
+        if "landing" in r:
+            q = r["landing"]
+            s.poly(Polygon(q["poly"]), "#f3f0ea", INK, 1.2)
+            for ln in q.get("guard", {}).get("lines", []):
+                for a, b in zip(ln, ln[1:]):
+                    s.line(a, b, "#fff", 5)
+                    s.line(a, b, INK, 2.6)
+            s.text(*Polygon(q["poly"]).centroid.coords[0], f"بسطة {q['z']:+.2f}", 9.5, MID, halo="#fff")
+            s.text(*at(.5, R * .62), "نزول", 10, MID, halo="#fff")
+        else:
+            s.text(*at(-.06, R * .75), "صعود" if has_up else "نزول", 10, MID, halo="#fff")
         return
     if r.get("stair", "u") == "u":
         k = math.ceil(n / 2) - 1
@@ -362,6 +379,8 @@ def floor_plan(m, i, structural=False):
             ra, rb = op_rooms(m, f, q)
             ar = {r["id"]: shape(r).area for r in rooms(f)}
             sd = 1 if ar.get(ra, 1e9) <= ar.get(rb, 1e9) else -1
+            if "into" in q and q["into"] in (ra, rb):
+                sd = 1 if q["into"] == ra else -1
             leaves = [(a, 1, L)] if L <= 1.25 else [(a, 1, L / 2), (b, -1, L / 2)]
             for h, dr, w in leaves:
                 tip = (h[0] - uy * sd * w, h[1] + ux * sd * w)
@@ -382,6 +401,13 @@ def floor_plan(m, i, structural=False):
         s.circle(x0 - 2.8, y, .38, "#fff", INK, 1.1)
         s.text(x0 - 2.8, y, chr(65 + n), 13, w=600)
     if structural:
+        for r in rooms(f):
+            if "landing" in r:
+                g = net(m, f, r)
+                s.poly(g.difference(Polygon(r["landing"]["poly"])), "#f7f4ee", MID, .8, dash="5 4")
+                s.poly(Polygon(r["landing"]["poly"]), "#e3d9c6", INK, 1)
+                s.text(g.centroid.x, g.centroid.y + .3, "فتحة الدرج", 11, MID)
+                s.text(*Polygon(r["landing"]["poly"]).centroid.coords[0], "بسطة معدنية", 9.5, INK)
         for w in m["structure"].get("shear_walls", []):
             if f["id"] in w.get("floors", [f["id"]]):
                 g = shape(w)
