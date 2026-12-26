@@ -1,19 +1,18 @@
 [
  {
-  "file": "renders/hero.png",
-  "camera": "hero",
-  "name": "الدرجات الثلاث من الجنوب الغربي",
-  "caption": "البيت من الحديقة عصر يوم ربيعي. الأشجار بحجم سنواتها الأولى.",
+  "file": "renders/west.png",
+  "camera": "west",
+  "name": "الواجهة الغربية",
+  "caption": "الواجهة على الشارع عصراً، والمصاريع الخشبية اللون مفتوحة بجانب النوافذ.",
   "model_hash": "c34080b95dd1",
   "source": "ai-from-3d",
-  "role": "concept",
   "review": "pass"
  },
  {
-  "file": "renders/hero_golden.png",
-  "camera": "hero_golden",
-  "name": "الدرجات الثلاث عند الغروب",
-  "caption": "الزاوية نفسها قبل غروب يوم من تشرين الأول، والشمس على الوجوه الغربية.",
+  "file": "renders/west_golden.png",
+  "camera": "west_golden",
+  "name": "الواجهة الغربية قبل الغروب",
+  "caption": "شمس الغرب المنخفضة على الحجر في أيار، وظلال الميس على الجدار.",
   "model_hash": "c34080b95dd1",
   "source": "ai-from-3d",
   "review": "pass"
@@ -28,19 +27,29 @@
   "review": "pass"
  },
  {
-  "file": "renders/west.png",
-  "camera": "west",
-  "name": "الواجهة الغربية",
-  "caption": "الواجهة على الشارع عصراً، والمصاريع الخشبية اللون مفتوحة بجانب النوافذ.",
+  "file": "renders/entrance.png",
+  "camera": "entrance",
+  "name": "المدخل عن قرب",
+  "caption": "شمس أيار المنخفضة تدخل الممر حتى باب السنديان، والمنحدر بلا درج.",
   "model_hash": "c34080b95dd1",
   "source": "ai-from-3d",
   "review": "pass"
  },
  {
-  "file": "renders/west_golden.png",
-  "camera": "west_golden",
-  "name": "الواجهة الغربية قبل الغروب",
-  "caption": "شمس الغرب المنخفضة على الحجر في أيار، وظلال الميس على الجدار.",
+  "file": "renders/hero.png",
+  "camera": "hero",
+  "name": "الدرجات الثلاث من الجنوب الغربي",
+  "caption": "البيت من الحديقة عصر يوم ربيعي. الأشجار بحجم سنواتها الأولى.",
+  "model_hash": "c34080b95dd1",
+  "source": "ai-from-3d",
+  "role": "concept",
+  "review": "pass"
+ },
+ {
+  "file": "renders/hero_golden.png",
+  "camera": "hero_golden",
+  "name": "الدرجات الثلاث عند الغروب",
+  "caption": "الزاوية نفسها قبل غروب يوم من تشرين الأول، والشمس على الوجوه الغربية.",
   "model_hash": "c34080b95dd1",
   "source": "ai-from-3d",
   "review": "pass"
@@ -62,15 +71,6 @@
   "model_hash": "c34080b95dd1",
   "source": "ai-from-3d",
   "role": "landscape",
-  "review": "pass"
- },
- {
-  "file": "renders/entrance.png",
-  "camera": "entrance",
-  "name": "المدخل عن قرب",
-  "caption": "شمس أيار المنخفضة تدخل الممر حتى باب السنديان، والمنحدر بلا درج.",
-  "model_hash": "c34080b95dd1",
-  "source": "ai-from-3d",
   "review": "pass"
  },
  {

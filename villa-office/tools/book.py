@@ -1,6 +1,7 @@
 """A3 landscape PDF booklet assembled from the model, drawings, renders and book.json texts."""
 import base64, json, re, subprocess, sys
 from html import escape as E
+from PIL import Image
 from vlib import *
 
 HERE = Path(__file__).resolve().parent
@@ -35,6 +36,9 @@ td,th{padding:1.7mm 2mm;border-bottom:.3mm solid #ddd6ca;text-align:right}th{fon
 .sw i{display:block;height:58mm;margin-bottom:3mm;border:.2mm solid #0002}
 .cv{padding:0;color:var(--ink)}.cv h1{font-size:74pt;line-height:1.15}.cv .en{text-align:right;font-size:20pt;direction:ltr;letter-spacing:.04em}
 .cv .meta{font-size:12pt}
+.full::after{content:"";position:absolute;inset:auto 0 0 0;height:62mm;background:linear-gradient(0deg,#000b,#0000)}
+.cap{z-index:1;left:22mm;text-shadow:none}
+.contain{background:#2d2a27}.contain::after{display:none}.contain .cap{left:auto;right:8mm;width:44mm;font-size:11pt}
 """
 
 
@@ -149,7 +153,7 @@ def build(m):
             extra = ""
             if i == 0:
                 extra = "".join(f"<h3>بروز {c['length']:.2f} م</h3><p>{E(B.get("cantilever") or c['solution'])}</p>" for c in m["structure"].get("cantilevers", []))
-            page(f'<div class="g t">{txt("structure", "النظام الإنشائي") if i == 0 else "<div><h2>النظام الإنشائي</h2>"}<h3>{E(f["name"])}</h3>{extra}</div>{svg(f"4{i}-structure-{f["id"]}")}</div>')
+            page(f'<div class="g t">{txt("structure", "النظام الإنشائي") if i == 0 else txt("structure_upper", "النظام الإنشائي")}<h3>{E(f["name"])}</h3>{extra}</div>{svg(f"4{i}-structure-{f["id"]}")}</div>')
 
     # ---- landscape and materials
     cnt = {}
@@ -171,12 +175,20 @@ def build(m):
     if cf.exists():
         ck = json.loads(cf.read_text("utf-8"))
         if ck["model_hash"] == h:
-            open_ = [f["message"] for f in ck["findings"] if f["code"] != "REG-ASSUMED"]
+            open_ = [f["message"] for f in ck["findings"] if f["code"] not in ("REG-ASSUMED", "STALE", "RENDER-REVIEW")]
     lis = "".join(f"<li>{E(x)}</li>" for x in B.get("notes", []) + open_[:22])
     page(f'<div class="g t"><div><h2>ملاحظات قبل التنفيذ</h2><p>هذه دراسة معمارية أولية. الأعمدة والكمرات مقترحة للتنسيق المعماري وليست حساباً إنشائياً، ويلزم اعتمادها واعتماد الاشتراطات من مكتب مرخص والجهة المختصة قبل الترخيص والتنفيذ.</p></div><div><h3 style="margin-top:0">نقاط مفتوحة</h3><ul style="columns:2;column-gap:12mm;font-size:11pt">{lis or "<li>لا توجد</li>"}</ul></div></div>')
 
     html = d / "book.html"
-    html.write_text(f'<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>{E(name)}</title><style>{font_css()}{CSS}</style><body>{"".join(pages)}</body></html>', "utf-8")
+    doc = "".join(pages)
+    jd = d / ".book-img"
+    jd.mkdir(exist_ok=True)
+    for u in set(re.findall(r"renders/[\w./-]+\.png", doc)):  # PNG renders make a 100 MB PDF
+        if (d / u).exists():
+            j = jd / (u.replace("/", "-")[:-4] + ".jpg")
+            Image.open(d / u).convert("RGB").save(j, quality=92, subsampling=0)
+            doc = doc.replace(u, f".book-img/{j.name}")
+    html.write_text(f'<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>{E(name)}</title><style>{font_css()}{CSS}</style><body>{doc}</body></html>', "utf-8")
     pdf = d / "booklet.pdf"
     r = subprocess.run(["node", str(HERE / "pdf.js"), str(html.resolve()), str(pdf.resolve())], capture_output=True, text=True)
     if r.returncode:

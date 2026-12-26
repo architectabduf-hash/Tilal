@@ -308,7 +308,10 @@ def site_plan(m, win=None):
     s.text(c.x, c.y, "الفيلا", 17 if u < 2 else 12, w=600, halo="#fff")
     gt = m["landscape"].get("boundary", {}).get("gates", [])
     for g in gt:
-        s.text((g["a"][0] + g["b"][0]) / 2, (g["a"][1] + g["b"][1]) / 2 + .55, g["name"], 11, w=600, halo="#fff")
+        gx = (g["a"][0] + g["b"][0]) / 2
+        if win is None and u >= 2 and g["a"][0] == g["b"][0]:
+            gx += 3.6 * u * (1 if gx < (x0 + x1) / 2 else -1)  # keep clear of the street name
+        s.text(gx, (g["a"][1] + g["b"][1]) / 2 + .55, g["name"], 11, w=600, halo="#fff")
     north(s, m, x1 + 2 * u, y1 + 1.6 * u, .9 * u)
     scalebar(s, x0, y0 - 3.7 * u, 5 if u < 2 else 10 if u < 3 else 50)
     return s.out()
@@ -613,7 +616,7 @@ def section(m, axis):
     s.line((P[ix] - 2.6, 0), (P[ix + 2] + 2.6, 0), INK, 2.4)
     s.text((P[ix] + P[ix + 2]) / 2, -2.8, f"مقطع {axis} – {axis}", 18, w=600)
     x = P[ix] - 1.0
-    for z in [0] + [f["z"] for f in floors(m)] + [floors(m)[-1]["z"] + floors(m)[-1]["h"], top_z(m)]:
+    for z in [0] + [f["z"] for f in floors(m)] + [floors(m)[-1]["z"] + floors(m)[-1]["h"], high_z(m)]:
         if z == 0 and floors(m)[0]["z"] < .4:
             continue
         s.text(x, z + .15, f"{z:+.2f}", 11)
@@ -646,10 +649,10 @@ def shadows(m):
                 k.poly(sh.intersection(plot(m).buffer(2.4)), "#23222e", op=.42)
             k.poly(unary_union([outer(m, f) for f in floors(m)]), "#fff", INK, 1.4)
             hh = f"{int(h)}:{round((h % 1) * 60):02d}"
-            k.text((x0 + x1) / 2, y0 - 1.6, f"{lab} — {hh}  (ارتفاع الشمس {alt:.0f}°)", max(15, min(34, W * 14 / 26)), w=600)
             dx, dy = plan_dir(m, az)
             C = Point((x0 + x1) / 2, (y0 + y1) / 2)
             k.circle(C.x + dx * (x1 - x0) * .56, C.y + dy * (y1 - y0) * .54, .7, "#eaa21b", "#fff", 1.5)
+            k.text((x0 + x1) / 2, y0 - 1.6, f"{lab} — {hh}  (ارتفاع الشمس {alt:.0f}°)", max(15, min(34, W * 14 / 26)), w=600, halo="#fff")
             big.b.append(f'<g clip-path="url(#cell)" transform="translate({c*W*14:.0f} {r*H*14:.0f})">{"".join(k.b)}</g>')
     pools = []
     for w in m["landscape"].get("water", []):

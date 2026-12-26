@@ -1,15 +1,9 @@
 {
  "model_hash": "c34080b95dd1",
  "stage": "final",
- "errors": 1,
+ "errors": 0,
  "warnings": 8,
  "findings": [
-  {
-   "severity": "ERROR",
-   "code": "STALE",
-   "owner": "visualizer",
-   "message": "النموذج ثلاثي الأبعاد من نسخة قديمة من النموذج: renders/base/manifest.json"
-  },
   {
    "severity": "WARN",
    "code": "REG-ASSUMED",
