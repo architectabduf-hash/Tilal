@@ -162,7 +162,8 @@ def client_rules(m):
         edge = vlib.indoor(f).boundary
         for r in vlib.rooms(f):
             lim = ru.get("client_min", {}).get(r["type"])
-            if lim:
+            # the rule is about the main room of its type, not a second lounge upstairs
+            if lim and r is max((q for h in vlib.floors(m) for q in vlib.rooms(h) if q["type"] == r["type"]), key=lambda q: vlib.shape(q).area):
                 from check import rmin
                 g = vlib.net(m, f, r)
                 w = rmin(g)

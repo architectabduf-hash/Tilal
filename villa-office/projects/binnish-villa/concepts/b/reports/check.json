@@ -1,9 +1,45 @@
 {
- "model_hash": "995d065e37e7",
+ "model_hash": "3d210b702e50",
  "stage": "concept",
- "errors": 0,
- "warnings": 8,
+ "errors": 6,
+ "warnings": 18,
  "findings": [
+  {
+   "severity": "ERROR",
+   "code": "ROOM-MIN",
+   "owner": "architect",
+   "message": "المجلس (الطابق الأرضي) صافيه 21.6م² وعرضه 4.38م، والمطلوب 30م² وعرض 4م"
+  },
+  {
+   "severity": "ERROR",
+   "code": "WET-SIDE",
+   "owner": "architect",
+   "message": "مغاسل الضيوف (الطابق الأرضي) على الواجهة الممنوعة للحمامات"
+  },
+  {
+   "severity": "ERROR",
+   "code": "WET-SIDE",
+   "owner": "architect",
+   "message": "حمام (الطابق الأرضي) على الواجهة الممنوعة للحمامات"
+  },
+  {
+   "severity": "ERROR",
+   "code": "WET-SIDE",
+   "owner": "architect",
+   "message": "حمام الغرف (الطابق الأول) على الواجهة الممنوعة للحمامات"
+  },
+  {
+   "severity": "ERROR",
+   "code": "WET-SIDE",
+   "owner": "architect",
+   "message": "حمام الرئيسية (الطابق الأول) على الواجهة الممنوعة للحمامات"
+  },
+  {
+   "severity": "ERROR",
+   "code": "WINDOW-SIDE",
+   "owner": "architect",
+   "message": "1 فقط من 8 غرف لها شباك على الجهة المطلوبة. الناقصة: غرفة نوم أرضية، الطعام، المعيشة، غرفة نوم 2، غرفة نوم 3، مكتبة وجلسة علوية، الجناح الرئيسي"
+  },
   {
    "severity": "WARN",
    "code": "REG-ASSUMED",
@@ -51,6 +87,66 @@
    "code": "WET",
    "owner": "architect",
    "message": "حمام الرئيسية (الطابق الأول) فوق المطبخ — يلزم عزل ومسار صرف مدروس"
+  },
+  {
+   "severity": "WARN",
+   "code": "WIND",
+   "owner": "architect",
+   "message": "المجلس (الطابق الأرضي): الريح المحببة عبر باب (مدخل هواء فعلي 0.2م²)"
+  },
+  {
+   "severity": "WARN",
+   "code": "WIND",
+   "owner": "architect",
+   "message": "غرفة نوم أرضية (الطابق الأرضي): الريح المحببة عبر باب (مدخل هواء فعلي 0.0م²)"
+  },
+  {
+   "severity": "WARN",
+   "code": "SUN-W",
+   "owner": "architect",
+   "message": "غرفة نوم أرضية (الطابق الأرضي): شمس الشتاء ضعيفة 0م²·س في 21 ديسمبر"
+  },
+  {
+   "severity": "WARN",
+   "code": "WIND",
+   "owner": "architect",
+   "message": "الطعام (الطابق الأرضي): الريح المحببة عبر باب (مدخل هواء فعلي 0.0م²)"
+  },
+  {
+   "severity": "WARN",
+   "code": "WIND",
+   "owner": "architect",
+   "message": "المعيشة (الطابق الأرضي): الريح المحببة عبر باب (مدخل هواء فعلي 0.0م²)"
+  },
+  {
+   "severity": "WARN",
+   "code": "WIND",
+   "owner": "architect",
+   "message": "غرفة نوم 2 (الطابق الأول): الريح المحببة عبر باب (مدخل هواء فعلي 0.0م²)"
+  },
+  {
+   "severity": "WARN",
+   "code": "SUN-S",
+   "owner": "architect",
+   "message": "غرفة نوم 2 (الطابق الأول): شمس صيف زائدة 14م²·س في 21 يوليو مقابل 7 شتاءً"
+  },
+  {
+   "severity": "WARN",
+   "code": "WIND",
+   "owner": "architect",
+   "message": "غرفة نوم 3 (الطابق الأول): الريح المحببة عبر باب (مدخل هواء فعلي 0.0م²)"
+  },
+  {
+   "severity": "WARN",
+   "code": "SUN-S",
+   "owner": "architect",
+   "message": "غرفة نوم 3 (الطابق الأول): شمس صيف زائدة 18م²·س في 21 يوليو مقابل 27 شتاءً"
+  },
+  {
+   "severity": "WARN",
+   "code": "WIND",
+   "owner": "architect",
+   "message": "الجناح الرئيسي (الطابق الأول): الريح المحببة عبر باب (مدخل هواء فعلي 0.0م²)"
   }
  ]
 }
