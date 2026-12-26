@@ -1,34 +1,42 @@
 [
  {
   "camera": "hero",
-  "name": "من الحديقة",
+  "name": "الفناء من الجنوب الغربي",
   "path": "renders/base/hero.png",
-  "model_hash": "995d065e37e7",
-  "sun_altitude": 38.5,
-  "mood": "day"
- },
- {
-  "camera": "aerial",
-  "name": "جوي",
-  "path": "renders/base/aerial.png",
-  "model_hash": "995d065e37e7",
-  "sun_altitude": 54.4,
+  "model_hash": "48a8ff0e32c8",
+  "sun_altitude": 49.9,
   "mood": "day"
  },
  {
   "camera": "west",
   "name": "الوصول",
   "path": "renders/base/west.png",
-  "model_hash": "995d065e37e7",
+  "model_hash": "48a8ff0e32c8",
   "sun_altitude": 38.2,
+  "mood": "day"
+ },
+ {
+  "camera": "aerial",
+  "name": "جوي من الجنوب الغربي",
+  "path": "renders/base/aerial.png",
+  "model_hash": "48a8ff0e32c8",
+  "sun_altitude": 49.9,
   "mood": "day"
  },
  {
   "camera": "court",
   "name": "الفناء عند الغروب",
   "path": "renders/base/court.png",
-  "model_hash": "995d065e37e7",
+  "model_hash": "48a8ff0e32c8",
   "sun_altitude": -2.0,
   "mood": "dusk"
+ },
+ {
+  "camera": "east",
+  "name": "الأسطوانة من الحديقة",
+  "path": "renders/base/east.png",
+  "model_hash": "48a8ff0e32c8",
+  "sun_altitude": 48.4,
+  "mood": "day"
  }
 ]

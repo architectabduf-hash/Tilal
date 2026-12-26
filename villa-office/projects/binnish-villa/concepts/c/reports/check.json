@@ -1,39 +1,9 @@
 {
- "model_hash": "0cf7072784fa",
+ "model_hash": "dc42d86be1c2",
  "stage": "concept",
- "errors": 5,
- "warnings": 12,
+ "errors": 0,
+ "warnings": 9,
  "findings": [
-  {
-   "severity": "ERROR",
-   "code": "ROOM-MIN",
-   "owner": "architect",
-   "message": "المجلس (الطابق الأرضي) صافيه 20.6م² وعرضه 4.05م، والمطلوب 30م² وعرض 4م"
-  },
-  {
-   "severity": "ERROR",
-   "code": "WET-SIDE",
-   "owner": "architect",
-   "message": "دورة مياه الضيوف (الطابق الأرضي) على الواجهة الممنوعة للحمامات"
-  },
-  {
-   "severity": "ERROR",
-   "code": "WET-SIDE",
-   "owner": "architect",
-   "message": "حمام 2 (الطابق الأول) على الواجهة الممنوعة للحمامات"
-  },
-  {
-   "severity": "ERROR",
-   "code": "WET-SIDE",
-   "owner": "architect",
-   "message": "حمام الجناح (الطابق الأول) على الواجهة الممنوعة للحمامات"
-  },
-  {
-   "severity": "ERROR",
-   "code": "WINDOW-SIDE",
-   "owner": "architect",
-   "message": "1 فقط من 7 غرف لها شباك على الجهة المطلوبة. الناقصة: غرفة نوم أرضية، المعيشة والطعام، غرفة نوم 2، غرفة نوم 3، صالة عائلية، الجناح الرئيسي"
-  },
   {
    "severity": "WARN",
    "code": "REG-ASSUMED",
@@ -68,43 +38,25 @@
    "severity": "WARN",
    "code": "SIZE",
    "owner": "architect",
-   "message": "الطابق الأول: الدرج الحلزوني مساحته 7.6م² والحد العملي 8م²"
+   "message": "الطابق الأول: الدرج الحلزوني مساحته 7.7م² والحد العملي 8م²"
   },
   {
    "severity": "WARN",
-   "code": "WIND",
+   "code": "WET",
    "owner": "architect",
-   "message": "غرفة نوم أرضية (الطابق الأرضي): الريح المحببة لا تصل (مدخل هواء فعلي 0.0م²)"
+   "message": "غسيل وبياضات (الطابق الأول) فوق المطبخ — يلزم عزل ومسار صرف مدروس"
   },
   {
    "severity": "WARN",
-   "code": "WIND",
+   "code": "SUN-W",
    "owner": "architect",
-   "message": "المعيشة والطعام (الطابق الأرضي): الريح المحببة عبر باب (مدخل هواء فعلي 0.0م²)"
+   "message": "الطعام (الطابق الأرضي): شمس الشتاء ضعيفة 2م²·س في 21 ديسمبر"
   },
   {
    "severity": "WARN",
-   "code": "WIND",
+   "code": "SUN-S",
    "owner": "architect",
-   "message": "غرفة نوم 2 (الطابق الأول): الريح المحببة لا تصل (مدخل هواء فعلي 0.0م²)"
-  },
-  {
-   "severity": "WARN",
-   "code": "WIND",
-   "owner": "architect",
-   "message": "غرفة نوم 3 (الطابق الأول): الريح المحببة لا تصل (مدخل هواء فعلي 0.0م²)"
-  },
-  {
-   "severity": "WARN",
-   "code": "WIND",
-   "owner": "architect",
-   "message": "صالة عائلية (الطابق الأول): الريح المحببة عبر باب (مدخل هواء فعلي 0.0م²)"
-  },
-  {
-   "severity": "WARN",
-   "code": "WIND",
-   "owner": "architect",
-   "message": "الجناح الرئيسي (الطابق الأول): الريح المحببة لا تصل (مدخل هواء فعلي 0.0م²)"
+   "message": "الطعام (الطابق الأرضي): شمس صيف زائدة 16م²·س في 21 يوليو مقابل 2 شتاءً"
   }
  ]
 }
