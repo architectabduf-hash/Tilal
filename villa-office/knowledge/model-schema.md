@@ -1,0 +1,41 @@
+# عقد البيانات: `model/*.json`
+
+الوحدة متر. +x يمين، +y أعلى المخطط، z=0 منسوب الأرض النهائي. الأشكال إما `"rect":[x,y,عرض,عمق]` أو `"poly":[[x,y],…]`. **الغرف ترسم إلى محاور الجدران**، فالغرف المتجاورة تتشارك الحافة نفسها والأداة تخصم السماكة. مثال كامل: `villa-office/projects/_example/model/`.
+
+## site.json
+`name, location, lat, lon, tz` · `y_axis_bearing`: اتجاه +y بالدرجات من الشمال مع عقارب الساعة (0 شمال، 90 شرق، 180 جنوب).
+`plot`: نقاط الأرض. `edges[i]` هو الضلع من النقطة i إلى i+1: `{name, type: street|neighbour|open, setback, road_width?}`.
+`rules`: `max_coverage` و`max_far` (كسور، 0.5)، `max_height` (حتى أعلى الدروة)، `max_floors`، `room_min` اختياري `{"bedroom":[مساحة,عرض,نافذة؟]}`.
+`rule_sources`: لكل قاعدة ومعها `setbacks`: `{status: verified|assumed, source}`.
+`wind`: `[{name, from, good}]` · `views`: `[{name, bearing, good}]`.
+
+## plan.json
+`project: {name_ar, name_en}` · `wall: {ext, int}` · `sections: {x, y}` مواقع القطع.
+`floors`: `{id, name, z, h, rooms, openings}`، و`h` من أرضية إلى أرضية، و`z` لكل طابق = `z+h` لما تحته. سماكة البلاطة 0.35 من ضمن h.
+
+**غرفة** `{id, name, type, rect|poly, outdoor?, furniture?, label?}`. المعرّف فريد في المشروع كله.
+الأنواع: `majlis living dining kitchen bedroom master office maid bath wc dressing laundry store corridor entrance stair lift garage void terrace`.
+- `void` فراغ علوي بلا أرضية. `outdoor: true` للشرفات والتراسات (`guard: false` لإلغاء الدرابزين).
+- `stair`: الحقل `stair: "u"|"straight"`، و`flip: true` لعكس جهة البداية. البداية عند أصغر إحداثي للبعد الأطول. يجب أن يتطابق في الطوابق.
+- `garage`: الحقل `ramp` يصف حل فرق المنسوب.
+
+**فتحة** `{id, kind, a, b, sill?, head?}`: قطعة من محور الجدار. الأنواع `door window slide open garage`. القيم الافتراضية للجلسة 0.9 للنافذة و0 لغيرها، والعتبة 2.4 من أرضية الطابق، ويجب أن تقل عن `h-0.2`. `panel` عرض تقسيمة الزجاج.
+
+**أثاث** `{kind, rect, face: down|up|left|right}` و`face` جهة مقدمة القطعة: `bed sofa table counter island wardrobe desk hob basin sink wc tub shower rug tv plant car`.
+
+## structure.json
+`system` · `columns`: `{id, x, y, w, d, floors:[…], exposed?, transfer?}` · `beams`: `{from, to, floor, depth, w}` · `cantilevers`: `{floor, length, solution}` حيث floor هو الطابق البارز.
+
+## landscape.json
+`water`: `{name, kind: pool|feature, rect|poly, depth}` · `paving`، `lawn`، `beds`: `{name, rect|poly, mat?, label?}`. عند التداخل تفوز الأولوية: ماء، أرضيات، أحواض، عشب.
+`species`: `{id, name, latin, form: palm|round, height, canopy, litter: low|medium|high, evergreen, color, why}` · `trees`: `{species, x, y, planter?}`.
+`boundary`: `{h, mat?, gates:[{name, a, b, h?, mat?}]}`.
+
+## facade.json
+`parapet`، `wall_material` · `materials`: `{مفتاح: {name, color, rough, desc}}`. المفاتيح الجاهزة: `wall glass frame wood slab plinth metal stone guard paving lawn bed water boundary column`.
+`zones`: `{floor, rect|poly, mat}` أي جدار خارجي داخل الشكل يأخذ الخامة.
+`features`: `{id, kind:"box", rect|poly, z0, z1, mat}` · `{kind:"louvres", a, b, z0, z1, spacing, size:[عرض,عمق], mat}` · `{kind:"pergola", rect, z, depth, spacing, dir:"x|y", mat}`. المناسيب هنا مطلقة من z=0.
+`cameras`: `{id, name, eye:[x,y,z], target, lens, date:"MM-DD", time: 16.5, mood, interior?, tilt?, exposure?}`.
+
+## حدود الأدوات
+الأسقف مستوية، والجدران رأسية مستقيمة (المنحني يقرّب بمضلع). الدرج والأثاث الداخلي مبسطان في النموذج الثلاثي. ظلال الموقع من كتلة الفيلا فقط. الفحوص الإنشائية قواعد أولية وليست حساباً.

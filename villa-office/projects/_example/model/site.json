@@ -1,0 +1,101 @@
+{
+ "name": "أرض تجريبية افتراضية",
+ "location": "دبي",
+ "lat": 25.1,
+ "lon": 55.2,
+ "tz": 4,
+ "y_axis_bearing": 180,
+ "plot": [
+  [
+   0,
+   0
+  ],
+  [
+   24,
+   0
+  ],
+  [
+   24,
+   32
+  ],
+  [
+   0,
+   32
+  ]
+ ],
+ "edges": [
+  {
+   "name": "الشارع",
+   "type": "street",
+   "setback": 4,
+   "road_width": 15
+  },
+  {
+   "name": "جار غربي",
+   "type": "neighbour",
+   "setback": 3
+  },
+  {
+   "name": "جار جنوبي",
+   "type": "neighbour",
+   "setback": 3
+  },
+  {
+   "name": "جار شرقي",
+   "type": "neighbour",
+   "setback": 3
+  }
+ ],
+ "rules": {
+  "max_coverage": 0.5,
+  "max_far": 1.0,
+  "max_height": 12,
+  "max_floors": 2
+ },
+ "rule_sources": {
+  "max_coverage": {
+   "status": "assumed",
+   "source": "قيمة افتراضية للمثال التجريبي"
+  },
+  "max_far": {
+   "status": "assumed",
+   "source": "قيمة افتراضية للمثال التجريبي"
+  },
+  "max_height": {
+   "status": "assumed",
+   "source": "قيمة افتراضية للمثال التجريبي"
+  },
+  "max_floors": {
+   "status": "assumed",
+   "source": "قيمة افتراضية للمثال التجريبي"
+  },
+  "setbacks": {
+   "status": "assumed",
+   "source": "قيمة افتراضية للمثال التجريبي"
+  }
+ },
+ "wind": [
+  {
+   "name": "الشمال الغربي السائدة",
+   "from": 315,
+   "good": true
+  },
+  {
+   "name": "جنوبية شرقية مغبرة",
+   "from": 140,
+   "good": false
+  }
+ ],
+ "views": [
+  {
+   "name": "حديقة خاصة",
+   "bearing": 180,
+   "good": true
+  },
+  {
+   "name": "الشارع",
+   "bearing": 0,
+   "good": false
+  }
+ ]
+}

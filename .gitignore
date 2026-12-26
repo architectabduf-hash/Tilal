@@ -1,0 +1,8 @@
+__pycache__/
+villa-office/projects/*/drawings/png/
+villa-office/projects/*/book.html
+villa-office/projects/*/renders/base/scene.blend
+villa-office/projects/_example/drawings/
+villa-office/projects/_example/renders/
+villa-office/projects/_example/reports/
+villa-office/projects/_example/booklet.pdf

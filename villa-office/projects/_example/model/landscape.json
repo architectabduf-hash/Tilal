@@ -1,0 +1,225 @@
+{
+ "water": [
+  {
+   "name": "المسبح",
+   "kind": "pool",
+   "rect": [
+    11,
+    24,
+    9,
+    3.8
+   ],
+   "depth": 1.5
+  }
+ ],
+ "paving": [
+  {
+   "name": "المدخل",
+   "rect": [
+    9.6,
+    0.2,
+    3,
+    4.6
+   ]
+  },
+  {
+   "name": "السيارات",
+   "rect": [
+    3.4,
+    0.2,
+    5.8,
+    4.6
+   ]
+  },
+  {
+   "name": "سطح المسبح",
+   "rect": [
+    9.4,
+    21.8,
+    12.2,
+    7.6
+   ]
+  }
+ ],
+ "beds": [
+  {
+   "name": "حوض شرقي",
+   "rect": [
+    0.2,
+    5,
+    1.6,
+    26.8
+   ]
+  },
+  {
+   "name": "حوض خلفي",
+   "rect": [
+    1.8,
+    30,
+    22,
+    1.8
+   ]
+  },
+  {
+   "name": "حوض أمامي",
+   "rect": [
+    13.4,
+    0.2,
+    10.4,
+    2.2
+   ]
+  },
+  {
+   "name": "حوض غربي",
+   "rect": [
+    22.6,
+    2.4,
+    1.2,
+    27.6
+   ]
+  }
+ ],
+ "lawn": [
+  {
+   "name": "المسطح الأخضر",
+   "rect": [
+    1.8,
+    20.2,
+    7.6,
+    9.8
+   ],
+   "label": true
+  }
+ ],
+ "species": [
+  {
+   "id": "palm",
+   "name": "نخيل التمر",
+   "latin": "Phoenix dactylifera",
+   "form": "palm",
+   "height": 8,
+   "canopy": 5,
+   "litter": "low",
+   "evergreen": true,
+   "color": "#7f9a5a"
+  },
+  {
+   "id": "ghaf",
+   "name": "الغاف",
+   "latin": "Prosopis cineraria",
+   "form": "round",
+   "height": 6,
+   "canopy": 5,
+   "litter": "medium",
+   "evergreen": true,
+   "color": "#86a05c"
+  },
+  {
+   "id": "olive",
+   "name": "الزيتون",
+   "latin": "Olea europaea",
+   "form": "round",
+   "height": 4,
+   "canopy": 3,
+   "litter": "medium",
+   "evergreen": true,
+   "color": "#98a887"
+  }
+ ],
+ "trees": [
+  {
+   "species": "ghaf",
+   "x": 4.6,
+   "y": 25
+  },
+  {
+   "species": "palm",
+   "x": 14,
+   "y": 1.4
+  },
+  {
+   "species": "palm",
+   "x": 17.5,
+   "y": 1.4
+  },
+  {
+   "species": "palm",
+   "x": 21,
+   "y": 1.4
+  },
+  {
+   "species": "olive",
+   "x": 1,
+   "y": 12
+  },
+  {
+   "species": "olive",
+   "x": 1,
+   "y": 16
+  },
+  {
+   "species": "olive",
+   "x": 1,
+   "y": 21
+  },
+  {
+   "species": "palm",
+   "x": 10,
+   "y": 31
+  },
+  {
+   "species": "palm",
+   "x": 14,
+   "y": 31
+  },
+  {
+   "species": "palm",
+   "x": 18,
+   "y": 31
+  },
+  {
+   "species": "palm",
+   "x": 22,
+   "y": 31
+  },
+  {
+   "species": "olive",
+   "x": 3,
+   "y": 30.8
+  },
+  {
+   "species": "olive",
+   "x": 6.4,
+   "y": 30.8
+  }
+ ],
+ "boundary": {
+  "h": 2.2,
+  "gates": [
+   {
+    "name": "بوابة السيارات",
+    "a": [
+     3.6,
+     0.1
+    ],
+    "b": [
+     9,
+     0.1
+    ],
+    "mat": "wood"
+   },
+   {
+    "name": "بوابة المشاة",
+    "a": [
+     10.4,
+     0.1
+    ],
+    "b": [
+     11.9,
+     0.1
+    ],
+    "mat": "wood"
+   }
+  ]
+ }
+}
