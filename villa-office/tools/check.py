@@ -79,8 +79,11 @@ def run(m, stage="design"):
         for f in fl:
             if not shape(rules["zone"]).buffer(.01).contains(outer(m, f)):
                 add("ERROR", "ZONE", "architect", f"{f['name']} خارج نطاق البناء الذي حدده العميل")
-    if "max_height" in rules and top_z(m) > rules["max_height"] + 1e-6:
-        add("ERROR", "REG", "facade-designer", f"الارتفاع {top_z(m):.2f}م يتجاوز {rules['max_height']}م")
+    if "max_height" in rules and floors(m):
+        house = unary_union([outer(m, f) for f in floors(m)])
+        top = max([top_z(m)] + [s["z1"] for s in solids(m) if s["poly"].intersection(house).area > .02])
+        if top > rules["max_height"] + 1e-6:
+            add("ERROR", "REG", "facade-designer", f"أعلى نقطة {top:.2f}م تتجاوز {rules['max_height']}م")
     if "max_floors" in rules and len(fl) > rules["max_floors"]:
         add("ERROR", "REG", "architect", f"عدد الطوابق {len(fl)} يتجاوز {rules['max_floors']}")
 
@@ -363,7 +366,7 @@ def run(m, stage="design"):
                 add("ERROR", "CAMERA", "visualizer", f"الكاميرا {c['id']} داخل المبنى")
         for t in ls.get("trees", []):
             s = species.get(t["species"])
-            if s and math.dist((ex, ey), (t["x"], t["y"])) < canopy(t, s) / 2 + .3 and ez < s["height"] + 1:
+            if s and math.dist((ex, ey), (t["x"], t["y"])) < t.get("young", canopy(t, s)) / 2 + .3 and ez < s["height"] + 1:
                 add("WARN", "CAMERA", "visualizer", f"الكاميرا {c['id']} داخل تاج شجرة {s['name']}")
 
     # ---- sun, wind and the client's own orientation rules

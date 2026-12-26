@@ -1,8 +1,8 @@
 {
- "model_hash": "2ab594fddf6c",
+ "model_hash": "43ab76ca11d2",
  "stage": "design",
  "errors": 0,
- "warnings": 9,
+ "warnings": 8,
  "findings": [
   {
    "severity": "WARN",
@@ -48,15 +48,9 @@
   },
   {
    "severity": "WARN",
-   "code": "CAMERA",
-   "owner": "visualizer",
-   "message": "الكاميرا entrance داخل تاج شجرة ميس"
-  },
-  {
-   "severity": "WARN",
    "code": "SUN-W",
    "owner": "architect",
-   "message": "الطعام (الطابق الأرضي): شمس الشتاء ضعيفة 2م²·س في 21 ديسمبر"
+   "message": "الطعام (الطابق الأرضي): شمس الشتاء ضعيفة 3م²·س في 21 ديسمبر"
   }
  ]
 }

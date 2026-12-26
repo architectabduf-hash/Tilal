@@ -470,8 +470,12 @@ def faces(m, side, items):
 
 
 def elevation(m, side):
-    items = [s for s in solids(m) if s["tag"] != "inner"]
-    F = faces(m, side, items)
+    # large gardens hold walls and pergolas far from the house: keep what stands near it
+    near = unary_union([outer(m, f) for f in floors(m)]).buffer(6, join_style="mitre")
+    lo, hi = sorted(SIDES[side][1](*p) for p in (near.bounds[:2], near.bounds[2:]))
+    win = box(lo, -5, hi, 99)
+    items = [s for s in solids(m) if s["tag"] != "inner" and s["poly"].intersects(near)]
+    F = [(d, g, *r) for d, b, *r in faces(m, side, items) for g in polys(b.intersection(win))]
     grp = {}
     for d, b, mat, tag, dm in F:
         grp.setdefault((d, mat, tag), []).append(b)
@@ -546,7 +550,9 @@ def section(m, axis):
         x = g.intersection(cut)
         return [(q.bounds[ix], q.bounds[ix + 2]) for q in getattr(x, "geoms", [x]) if q.length > 1e-4]
 
-    P = F
+    P = list(F)
+    H = unary_union([outer(m, f) for f in floors(m)]).bounds
+    P[ix], P[ix + 2] = max(P[ix], H[ix] - 9), min(P[ix + 2], H[ix + 2] + 11)
     s = Svg(P[ix] - 2.6, -3.2, P[ix + 2] + 2.6, top_z(m) + 1.8, 38)
     s.poly(box(P[ix] - 2.6, -2.4, P[ix + 2] + 2.6, 0), "#e6dfd1")
     for f in floors(m):
@@ -594,13 +600,20 @@ def shadows(m):
     S = [(12, 21, "21 ديسمبر"), (3, 21, "21 مارس"), (6, 21, "21 يونيو")]
     T = [9, 12, 15.5]
     big = Svg(0, 0, W * 3, H * 3, 14)
+    seen = {}
+
+    def cast(mo, da, h):
+        if (mo, da, h) not in seen:
+            seen[mo, da, h] = shadow(m, *sun(m["site"]["lat"], m["site"]["lon"], local(m, mo, da, h)))
+        return seen[mo, da, h]
+
     big.defs.append(f'<clipPath id="cell"><rect width="{W*14-6:.0f}" height="{H*14:.0f}"/></clipPath>')
     for r, (mo, da, lab) in enumerate(S):
         for c, h in enumerate(T):
             alt, az = sun(m["site"]["lat"], m["site"]["lon"], local(m, mo, da, h))
             k = Svg(x0 - 2.5, y0 - 3, x1 + 2.5, y1 + 2.5, 14)
             landscape_base(k, m)
-            sh = shadow(m, alt, az)
+            sh = cast(mo, da, h)
             if sh is not None:
                 k.poly(sh.intersection(plot(m).buffer(2.4)), "#23222e", op=.42)
             k.poly(unary_union([outer(m, f) for f in floors(m)]), "#fff", INK, 1.4)
@@ -616,8 +629,7 @@ def shadows(m):
             g, tot, lit = shape(w), 0, 0
             row = {}
             for h in range(7, 19):
-                alt, az = sun(m["site"]["lat"], m["site"]["lon"], local(m, mo, da, h))
-                sh = shadow(m, alt, az)
+                sh = cast(mo, da, h)
                 if sh is None:
                     continue
                 row[h] = round(100 * (1 - g.intersection(sh).area / g.area))

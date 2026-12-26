@@ -89,7 +89,7 @@ def trees(m):
     for t in m["landscape"].get("trees", []) + m["landscape"].get("context_trees", []):
         s = sp[t["species"]]
         key = (s["id"], rnd.randrange(3))
-        grow = canopy(t, s) / s["canopy"]
+        grow = t.get("young", canopy(t, s)) / s["canopy"]
         if key in made:  # instances share mesh data, so an orchard stays light
             for src in made[key]:
                 o = src.copy()

@@ -418,6 +418,8 @@ def shadow(m, alt, az, items=None):
     for s in items if items is not None else solids(m):
         if s["tag"] in ("glass", "guard", "inner", "frame", "door"):
             continue
+        if s["tag"] == "feature" and min(dims(s["poly"])) < .11:
+            continue  # slats and railings: invisible at plan scale, slow by the hundred
         a = affinity.translate(s["poly"], -dx * k * max(s["z0"], 0), -dy * k * max(s["z0"], 0))
         b = affinity.translate(s["poly"], -dx * k * s["z1"], -dy * k * s["z1"])
         # sweep edge by edge so concave outlines keep their notches

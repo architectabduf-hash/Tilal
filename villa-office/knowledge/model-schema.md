@@ -31,7 +31,7 @@
 ## landscape.json
 `water`: `{name, kind: pool|feature, rect|poly, depth}` · `paving`، `lawn`، `beds`: `{name, rect|poly, mat?, label?}`. عند التداخل تفوز الأولوية: ماء، أرضيات، أحواض، عشب.
 `species`: `{id, name, latin, form: palm|round, height, canopy, litter: low|medium|high, evergreen, color, why}` · `trees`: `{species, x, y, planter?}`.
-`trees[].canopy` يغيّر مقاس شجرة بعينها. `context_trees` أشجار خارج الأرض للمشهد فقط. `context_mat` خامة الأرض المحيطة. `focus: [x,y,عرض,عمق]` نافذة الرسومات المكبرة في الأراضي الأطول من 60م.
+`trees[].canopy` يغيّر مقاس شجرة بعينها (حجم النضج، وعليه الفحص والمخططات)، و`trees[].young` تاجها في الرندر فقط لإظهار الأشجار الجديدة في سنواتها الأولى. `context_trees` أشجار خارج الأرض للمشهد فقط. `context_mat` خامة الأرض المحيطة. `focus: [x,y,عرض,عمق]` نافذة الرسومات المكبرة في الأراضي الأطول من 60م.
 `boundary`: `{h, mat?, gates:[{name, a, b, h?, mat?}]}`.
 
 ## facade.json
