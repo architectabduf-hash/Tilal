@@ -149,6 +149,8 @@ def build(m):
     for f in floors(m):
         for r in f["rooms"]:
             for t in r.get("furniture", []):
+                if t.get("plan_only"):
+                    continue
                 x, y, w, h = t["rect"]
                 items.append(dict(poly=box(x, y, x + w, y + h), z0=f["z"], z1=f["z"] + FURN_H.get(t["kind"], .8), mat="_furn", tag="furn"))
     P, pc = plot(m), m["site"]["plot"]

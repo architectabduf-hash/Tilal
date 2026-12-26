@@ -23,7 +23,7 @@
 
 **فتحة** `{id, kind, a, b, sill?, head?}`: قطعة من محور الجدار. الأنواع `door window slide open garage`. القيم الافتراضية للجلسة 0.9 للنافذة و0 لغيرها، والعتبة 2.4 من أرضية الطابق، ويجب أن تقل عن `h-0.2`. `panel` عرض تقسيمة الزجاج. `into` معرّف الغرفة التي يفتح الباب نحوها، و`finish: "frosted"` زجاج مصنفر، و`infill: "louvre"` شرائح تهوية بدل الزجاج.
 
-**أثاث** `{kind, rect, face: down|up|left|right}` و`face` جهة مقدمة القطعة: (الفحص يقيس الممر من باب الحمام إلى كل جهاز: أقل من 0.70م تنبيه، وأقل من 0.55م خطأ) `bed sofa table counter island wardrobe desk hob basin sink wc tub shower rug tv plant car fridge oven washer dryer shaft`.
+**أثاث** `{kind, rect, face: down|up|left|right, plan_only?}` (`plan_only: true` يرسمه في المخطط ويخفيه من 3D حين ترسمه الواجهات بتفصيل) و`face` جهة مقدمة القطعة: (الفحص يقيس الممر من باب الحمام إلى كل جهاز: أقل من 0.70م تنبيه، وأقل من 0.55م خطأ) `bed sofa table counter island wardrobe desk hob basin sink wc tub shower rug tv plant car fridge oven washer dryer shaft`.
 
 ## structure.json
 `system` · `columns`: `{id, x, y, w, d, floors:[…], exposed?, transfer?}` · `beams`: `{from, to, floor, depth, w}` · `cantilevers`: `{floor, length, solution}` حيث floor هو الطابق البارز · `shear_walls`: `{id, rect, dir, floors, t, note?}` جدران قص تُرسم في لوحات الأعمدة، والفتحة التي تقطع جداراً بلا `note` خطأ.

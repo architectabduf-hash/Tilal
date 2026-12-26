@@ -549,7 +549,8 @@
         2.2,
         1.0
        ],
-       "face": "down"
+       "face": "down",
+       "plan_only": true
       },
       {
        "kind": "sofa",
@@ -559,7 +560,8 @@
         2.4,
         0.9
        ],
-       "face": "up"
+       "face": "up",
+       "plan_only": true
       }
      ]
     },
