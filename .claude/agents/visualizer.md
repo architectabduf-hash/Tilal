@@ -27,6 +27,6 @@ description: مصور معماري في مكتب الفلل. يختار الكا
 وصف مكتوب، مع صورة الواجهة من `drawings/png/` كمرجع، و`use_case: "places"`. سجّل `"source": "ai-direct"`، واكتب في `caption` «تصور فني».
 
 ## التسجيل
-`renders/renders.json` قائمة: `file`، `camera`، `name`، `caption`، `model_hash` (من `villa.py hash`)، `source`، `role` (`hero` أو `concept` أو `landscape` إن انطبق)، و`"review": "pending"`. لا تضع `pass` بنفسك.
+`renders/renders.json` قائمة: `file`، `camera`، `name`، `caption`، `model_hash` (من `villa.py hash`)، `source`، `fit` (`contain` لصورة لا يصح قصها)، `role` (`hero` أو `concept` أو `landscape` إن انطبق)، و`"review": "pending"`. لا تضع `pass` بنفسك.
 
 لا تتجاوز عدد الصور والتكلفة المعتمدين. عند انقطاع الاتصال لا تعِد الإرسال قبل معرفة مصير الطلب الأول. إن رُفض الوصول إلى مضيف الرفع أو التنزيل فأبلغ المدير واستخدم لقطات Blender النهائية بمصدر `blender`.

@@ -29,7 +29,7 @@ h3{font-size:13pt;font-weight:600;margin:5mm 0 1.5mm}
 .d svg,.d img{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
 ul{padding-right:5mm}li{margin-bottom:1.6mm}table{border-collapse:collapse;width:100%;font-size:11pt}
 td,th{padding:1.7mm 2mm;border-bottom:.3mm solid #ddd6ca;text-align:right}th{font-weight:600;border-color:#22201d}
-.n{font-variant-numeric:tabular-nums;white-space:nowrap}.full{padding:0;background:#111}.full>img{width:100%;height:100%;object-fit:cover}
+.n{font-variant-numeric:tabular-nums;white-space:nowrap}.full{padding:0;background:#111}.full>img{width:100%;height:100%;object-fit:cover}.contain>img{object-fit:contain}
 .cap{position:absolute;right:22mm;bottom:12mm;color:#fff;font-size:12pt;text-shadow:0 0 3mm #000a}
 .big{font-family:'El Messiri';font-size:25pt;line-height:1.2}.warn{color:#a53f28}.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:8mm}
 .sw i{display:block;height:58mm;margin-bottom:3mm;border:.2mm solid #0002}
@@ -163,7 +163,7 @@ def build(m):
     if ms:
         page(f'{txt("facade", "الخامات والواجهات")}</div><div class="sw" style="margin-top:8mm">' + "".join(f'<div><i style="background:{v["color"]}"></i><b>{E(v["name"])}</b></div>' for v in ms) + "</div>")
     for r in good:
-        page(f'{img(r["file"])}<div class="cap">{E(r.get("caption", r.get("name", "")))}</div>', "full")
+        page(f'{img(r["file"])}<div class="cap">{E(r.get("caption", r.get("name", "")))}</div>', "full contain" if r.get("fit") == "contain" else "full")
 
     # ---- notes
     cf = d / "reports" / "check.json"
