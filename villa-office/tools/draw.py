@@ -72,11 +72,12 @@ def north(s, m, x, y, r=0.9):
     s.text(x + dx * r * 1.5, y + dy * r * 1.5, "ش", 15, w=600)
 
 
-def scalebar(s, x, y):
+def scalebar(s, x, y, L=5):
+    u = L / 5
     for i in range(5):
-        s.poly(box(x + i, y, x + i + 1, y + 0.14), INK if i % 2 == 0 else "#fff", INK, .8)
-    s.text(x, y - .35, "0", 11)
-    s.text(x + 5, y - .35, "5 م", 11)
+        s.poly(box(x + i * u, y, x + (i + 1) * u, y + 0.14 * u), INK if i % 2 == 0 else "#fff", INK, .8)
+    s.text(x, y - .35 * u, "0", 11)
+    s.text(x + L, y - .35 * u, f"{L} م", 11)
 
 
 def dim(s, a, b, off, horiz=True, size=12):
@@ -160,6 +161,25 @@ def stairs(s, m, f, r, has_up):
         return (x0 + u, y0 + v) if vert else (x0 + v, y0 + u)
 
     W, L = (x1 - x0, y1 - y0) if vert else (y1 - y0, x1 - x0)
+    if r.get("stair") == "spiral":
+        cx, cy, R, r0, a0, sw = spiral(r)
+        n = risers(f["h"])
+        at = lambda q, rr: (cx + rr * math.cos(math.radians(a0 + sw * q)), cy + rr * math.sin(math.radians(a0 + sw * q)))
+        s.circle(cx, cy, R, "#fff", INK, 1.6)
+        for i in range(n):
+            s.line(at(i / (n - 1), r0), at(i / (n - 1), R), MID, .9)
+        s.circle(cx, cy, r0, INK if r0 <= .2 else "#fff", INK, 1.2)
+        w = r0 + (R - r0) * .6
+        pts = [at(q / 40, w) for q in range(1, 38 if abs(sw) <= 330 else int(38 * 330 / abs(sw)))]
+        for a, b in zip(pts, pts[1:]):
+            s.line(a, b, INK, 1)
+        s.circle(*pts[0], .06, INK)
+        (px, py), (qx, qy) = pts[-2], pts[-1]
+        q = math.dist(pts[-2], pts[-1])
+        dx, dy = (qx - px) / q, (qy - py) / q
+        s.poly(Polygon([(qx + dx * .2, qy + dy * .2), (qx - dy * .1, qy + dx * .1), (qx + dy * .1, qy - dx * .1)]), INK)
+        s.text(*at(-.06, R * .75), "صعود" if has_up else "نزول", 10, MID, halo="#fff")
+        return
     if r.get("stair", "u") == "u":
         k = math.ceil(n / 2) - 1
         run = min(k * .28, L - 1.0)
@@ -184,7 +204,7 @@ def stairs(s, m, f, r, has_up):
 
 
 def tree(s, t, sp, mono=False):
-    x, y, r = t["x"], t["y"], sp["canopy"] / 2
+    x, y, r = t["x"], t["y"], canopy(t, sp) / 2
     c = sp.get("color", "#7f9a5a")
     s.circle(x, y, r, "none" if mono else c, "#a9b58f" if mono else "#5e7440", .9, 1 if mono else .5)
     n = 16 if sp.get("form") == "palm" else 9
@@ -237,9 +257,11 @@ def setback_lines(s, m):
     return buildable
 
 
-def site_plan(m):
-    x0, y0, x1, y1 = plot(m).bounds
-    s = Svg(x0 - 4, y0 - 4.5, x1 + 4, y1 + 4, 34)
+def site_plan(m, win=None):
+    """Whole plot, or the window `win` around the house on large plots."""
+    x0, y0, x1, y1 = win or plot(m).bounds
+    u = max(1, max(x1 - x0, y1 - y0) / 45)  # drawing furniture grows with the plot
+    s = Svg(x0 - 4 * u, y0 - 4.5 * u, x1 + 4 * u, y1 + 4 * u, 34 / u)
     roads(s, m)
     landscape_base(s, m)
     alt, az = sun(m["site"]["lat"], m["site"]["lon"], local(m, 3, 21, 15))
@@ -264,12 +286,12 @@ def site_plan(m):
                 c = shape(q).representative_point()
                 s.text(c.x, c.y, q["name"], 13, w=600, halo="#ffffffcc")
     c = outer(m, fl[-1]).representative_point()
-    s.text(c.x, c.y, "الفيلا", 17, w=600)
+    s.text(c.x, c.y, "الفيلا", 17 if u < 2 else 12, w=600, halo="#fff")
     gt = m["landscape"].get("boundary", {}).get("gates", [])
     for g in gt:
         s.text((g["a"][0] + g["b"][0]) / 2, (g["a"][1] + g["b"][1]) / 2 + .55, g["name"], 11, w=600, halo="#fff")
-    north(s, m, x1 + 2, y1 + 1.6)
-    scalebar(s, x0, y0 - 3.7)
+    north(s, m, x1 + 2 * u, y1 + 1.6 * u, .9 * u)
+    scalebar(s, x0, y0 - 3.7 * u, 5 if u < 2 else 10 if u < 3 else 50)
     return s.out()
 
 
@@ -510,7 +532,7 @@ def levels(s, m, u, u2):
 def section(m, axis):
     """axis 'أ' cuts along x at y=v; 'ب' cuts along y at x=v."""
     v = dict((b, a) for a, b in section_cuts(m))[axis]
-    P = plot(m).bounds
+    P, F = plot(m).bounds, focus(m)
     cut = LineString([(P[0] - 1, v), (P[2] + 1, v)]) if axis == "أ" else LineString([(v, P[1] - 1), (v, P[3] + 1)])
     ix = 0 if axis == "أ" else 1
 
@@ -518,6 +540,7 @@ def section(m, axis):
         x = g.intersection(cut)
         return [(q.bounds[ix], q.bounds[ix + 2]) for q in getattr(x, "geoms", [x]) if q.length > 1e-4]
 
+    P = F
     s = Svg(P[ix] - 2.6, -3.2, P[ix + 2] + 2.6, top_z(m) + 1.8, 38)
     s.poly(box(P[ix] - 2.6, -2.4, P[ix + 2] + 2.6, 0), "#e6dfd1")
     for f in floors(m):
@@ -543,7 +566,7 @@ def section(m, axis):
     sp = {q["id"]: q for q in m["landscape"].get("species", [])}
     for t in m["landscape"].get("trees", []):
         c = (t["x"], t["y"])
-        if t["species"] in sp and abs(c[1 - ix] - v) < 3 and Point(c).distance(outer(m, floors(m)[0])) > .5:
+        if t["species"] in sp and abs(c[1 - ix] - v) < 3 and P[ix] < c[ix] < P[ix + 2] and Point(c).distance(outer(m, floors(m)[0])) > .5:
             q = sp[t["species"]]
             s.line((c[ix], 0), (c[ix], q["height"] * .8), "#a08c6c", 4)
             s.poly(affinity.scale(Point(c[ix], q["height"] * .78).buffer(1), q["canopy"] / 2, q["height"] * .25), "#9fb07c", op=.55)
@@ -560,11 +583,12 @@ def section(m, axis):
 
 def shadows(m):
     """Plot shadow diagrams plus sunlit share of each pool by the hour."""
-    x0, y0, x1, y1 = plot(m).bounds
+    x0, y0, x1, y1 = focus(m, 22)
     W, H = x1 - x0 + 5, y1 - y0 + 5.5
     S = [(12, 21, "21 ديسمبر"), (3, 21, "21 مارس"), (6, 21, "21 يونيو")]
     T = [9, 12, 15.5]
     big = Svg(0, 0, W * 3, H * 3, 14)
+    big.defs.append(f'<clipPath id="cell"><rect width="{W*14-6:.0f}" height="{H*14:.0f}"/></clipPath>')
     for r, (mo, da, lab) in enumerate(S):
         for c, h in enumerate(T):
             alt, az = sun(m["site"]["lat"], m["site"]["lon"], local(m, mo, da, h))
@@ -579,7 +603,7 @@ def shadows(m):
             dx, dy = plan_dir(m, az)
             C = Point((x0 + x1) / 2, (y0 + y1) / 2)
             k.circle(C.x + dx * (x1 - x0) * .56, C.y + dy * (y1 - y0) * .54, .7, "#eaa21b", "#fff", 1.5)
-            big.b.append(f'<g transform="translate({c*W*14:.0f} {r*H*14:.0f})">{"".join(k.b)}</g>')
+            big.b.append(f'<g clip-path="url(#cell)" transform="translate({c*W*14:.0f} {r*H*14:.0f})">{"".join(k.b)}</g>')
     pools = []
     for w in m["landscape"].get("water", []):
         for mo, da, lab in S:
@@ -654,6 +678,8 @@ def draw_all(m):
     out = {"01-sun-path": sun_path(m)}
     if floors(m):
         out["02-site"] = site_plan(m)
+        if focus(m) != plot(m).bounds:
+            out["03-site-villa"] = site_plan(m, focus(m))
         for i, f in enumerate(floors(m)):
             out[f"1{i}-plan-{f['id']}"] = floor_plan(m, i)
             if columns(m, f["id"]):

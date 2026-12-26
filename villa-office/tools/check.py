@@ -73,6 +73,12 @@ def run(m, stage="design"):
     for k, v, unit in (("max_coverage", A["coverage"], "نسبة البناء"), ("max_far", A["far"], "معامل البناء")):
         if k in rules and v > rules[k] + 1e-6:
             add("ERROR", "REG", "architect", f"{unit} {v:.2f} تتجاوز {rules[k]}")
+    if "max_total" in rules and A["total"] > rules["max_total"] + 0.05:
+        add("ERROR", "AREA", "architect", f"المساحة مع البلاكين {A['total']:.1f}م² تتجاوز حد العميل {rules['max_total']}م²")
+    if "zone" in rules:
+        for f in fl:
+            if not shape(rules["zone"]).buffer(.01).contains(outer(m, f)):
+                add("ERROR", "ZONE", "architect", f"{f['name']} خارج نطاق البناء الذي حدده العميل")
     if "max_height" in rules and top_z(m) > rules["max_height"] + 1e-6:
         add("ERROR", "REG", "facade-designer", f"الارتفاع {top_z(m):.2f}م يتجاوز {rules['max_height']}م")
     if "max_floors" in rules and len(fl) > rules["max_floors"]:
@@ -192,6 +198,19 @@ def run(m, stage="design"):
                 n = math.ceil(f["h"] / 0.175)
                 w, l = sorted(dims(g))
                 kind = r.get("stair", "u")
+                if kind == "spiral":
+                    cx, cy, R, r0, _, sw = spiral(r)
+                    if not g.buffer(.03).contains(Point(cx, cy).buffer(R)):
+                        add("ERROR", "STAIR", "architect", f"{r['name']}: الدرج الحلزوني يتداخل مع الجدران")
+                    going = math.radians(abs(sw)) * (r0 + (R - r0) * .6) / (n - 1)
+                    head = f["h"] / n * (360 / abs(sw)) * (n - 1) - .2 if abs(sw) >= 360 else 9
+                    if R - r0 < .9:
+                        add("WARN", "STAIR", "architect", f"{r['name']}: عرض الدرجة {R-r0:.2f}م ضيق لدرج رئيسي (0.9م فأكثر)")
+                    if going < .24:
+                        add("ERROR", "STAIR", "architect", f"{r['name']}: عمق النائمة على خط السير {going:.2f}م أقل من 0.24م — كبّر القطر أو زاوية الدوران")
+                    if head < 2.1:
+                        add("ERROR", "STAIR", "architect", f"{r['name']}: ارتفاع الرأس تحت اللفة {head:.2f}م أقل من 2.1م — قلّل زاوية الدوران")
+                    continue
                 need = (n / 2 - 1) * 0.28 + 1.1 if kind == "u" else (n - 1) * 0.28 + 0.9
                 width = 2.2 if kind == "u" else 1.1
                 if l < need - 0.05 or w < width - 0.05:
@@ -312,12 +331,12 @@ def run(m, stage="design"):
             continue
         if not P.contains(pt) or allb.contains(pt):
             add("ERROR", "TREE", "landscape-designer", f"{s['name']} عند ({t['x']},{t['y']}) خارج الأرض أو داخل المبنى")
-        elif pt.distance(allb) < max(1.0, 0.35 * s["canopy"]) - 0.01:
-            add("WARN", "TREE", "landscape-designer", f"{s['name']} عند ({t['x']},{t['y']}) قريبة من المبنى {pt.distance(allb):.1f}م (التاج {s['canopy']}م)")
+        elif pt.distance(allb) < max(1.0, 0.35 * canopy(t, s)) - 0.01:
+            add("WARN", "TREE", "landscape-designer", f"{s['name']} عند ({t['x']},{t['y']}) قريبة من المبنى {pt.distance(allb):.1f}م (التاج {canopy(t, s)}م)")
         for w in ls.get("water", []):
             if shape(w).distance(pt) < 0.3:
                 add("ERROR", "TREE", "landscape-designer", f"{s['name']} داخل/على حافة {w['name']}")
-            elif w.get("kind") == "pool" and shape(w).distance(pt) < s["canopy"] / 2 and s.get("litter", "medium") != "low":
+            elif w.get("kind") == "pool" and shape(w).distance(pt) < canopy(t, s) / 2 and s.get("litter", "medium") != "low":
                 add("WARN", "TREE", "landscape-designer", f"{s['name']} تتساقط أوراقها فوق {w['name']}")
         for k in ("paving",):
             if any(shape(q).contains(pt) for q in ls.get(k, [])) and not t.get("planter"):
@@ -341,7 +360,7 @@ def run(m, stage="design"):
                 add("ERROR", "CAMERA", "visualizer", f"الكاميرا {c['id']} داخل المبنى")
         for t in ls.get("trees", []):
             s = species.get(t["species"])
-            if s and math.dist((ex, ey), (t["x"], t["y"])) < s["canopy"] / 2 + .3 and ez < s["height"] + 1:
+            if s and math.dist((ex, ey), (t["x"], t["y"])) < canopy(t, s) / 2 + .3 and ez < s["height"] + 1:
                 add("WARN", "CAMERA", "visualizer", f"الكاميرا {c['id']} داخل تاج شجرة {s['name']}")
 
     # ---- outputs belong to this exact model

@@ -6,8 +6,9 @@
 `name, location, lat, lon, tz` · `y_axis_bearing`: اتجاه +y بالدرجات من الشمال مع عقارب الساعة (0 شمال، 90 شرق، 180 جنوب).
 `plot`: نقاط الأرض. `edges[i]` هو الضلع من النقطة i إلى i+1: `{name, type: street|neighbour|open, setback, road_width?}`.
 `rules`: `max_coverage` و`max_far` (كسور، 0.5)، `max_height` (حتى أعلى الدروة)، `max_floors`، `room_min` اختياري `{"bedroom":[مساحة,عرض,نافذة؟]}`.
+`rules` من العميل: `max_total` (مجموع الطوابق + البلاكين العلوية) و`zone: {rect|poly}` نطاق البناء.
 `rule_sources`: لكل قاعدة ومعها `setbacks`: `{status: verified|assumed, source}`.
-`wind`: `[{name, from, good}]` · `views`: `[{name, bearing, good}]`.
+`neighbours`: `[{rect|poly, h}]` مباني الجوار في المشهد. `wind`: `[{name, from, good}]` · `views`: `[{name, bearing, good}]`.
 
 ## plan.json
 `project: {name_ar, name_en}` · `wall: {ext, int}` · `sections: {x, y}` مواقع القطع.
@@ -16,7 +17,7 @@
 **غرفة** `{id, name, type, rect|poly, outdoor?, furniture?, label?}`. المعرّف فريد في المشروع كله.
 الأنواع: `majlis living dining kitchen bedroom master office maid bath wc dressing laundry store corridor entrance stair lift garage void terrace`.
 - `void` فراغ علوي بلا أرضية. `outdoor: true` للشرفات والتراسات (`guard: false` لإلغاء الدرابزين).
-- `stair`: الحقل `stair: "u"|"straight"`، و`flip: true` لعكس جهة البداية. البداية عند أصغر إحداثي للبعد الأطول. يجب أن يتطابق في الطوابق.
+- `stair`: الحقل `stair: "u"|"straight"|"spiral"`، و`flip: true` لعكس جهة البداية (البداية عند أصغر إحداثي للبعد الأطول). للحلزوني: `spiral: {c:[x,y], d: القطر الخارجي, inner: نصف القطر الداخلي, start: زاوية البداية من +x عكس الساعة, sweep: زاوية الدوران (سالبة مع الساعة)}`، و`mat` للخامة. فتحة البلاطة تُقص آلياً. الغرفة نفسها يجب أن تتطابق في الطوابق، ويمكن أن تكون أكبر من الدرج.
 - `garage`: الحقل `ramp` يصف حل فرق المنسوب.
 
 **فتحة** `{id, kind, a, b, sill?, head?}`: قطعة من محور الجدار. الأنواع `door window slide open garage`. القيم الافتراضية للجلسة 0.9 للنافذة و0 لغيرها، والعتبة 2.4 من أرضية الطابق، ويجب أن تقل عن `h-0.2`. `panel` عرض تقسيمة الزجاج.
@@ -29,6 +30,7 @@
 ## landscape.json
 `water`: `{name, kind: pool|feature, rect|poly, depth}` · `paving`، `lawn`، `beds`: `{name, rect|poly, mat?, label?}`. عند التداخل تفوز الأولوية: ماء، أرضيات، أحواض، عشب.
 `species`: `{id, name, latin, form: palm|round, height, canopy, litter: low|medium|high, evergreen, color, why}` · `trees`: `{species, x, y, planter?}`.
+`trees[].canopy` يغيّر مقاس شجرة بعينها. `context_trees` أشجار خارج الأرض للمشهد فقط. `context_mat` خامة الأرض المحيطة. `focus: [x,y,عرض,عمق]` نافذة الرسومات المكبرة في الأراضي الأطول من 60م.
 `boundary`: `{h, mat?, gates:[{name, a, b, h?, mat?}]}`.
 
 ## facade.json

@@ -1,0 +1,127 @@
+{
+ "name": "أرض فيلا بنش",
+ "location": "بنش، محافظة إدلب، سوريا",
+ "lat": 35.957,
+ "lon": 36.714,
+ "tz": 3,
+ "y_axis_bearing": 0,
+ "plot": [
+  [
+   0.0,
+   6.4
+  ],
+  [
+   239.0,
+   0.0
+  ],
+  [
+   267.6,
+   50.7
+  ],
+  [
+   6.8,
+   55.0
+  ]
+ ],
+ "edges": [
+  {
+   "name": "جار جنوبي (مبنيان وألواح شمسية)",
+   "type": "neighbour",
+   "setback": 5
+  },
+  {
+   "name": "الشارع الشرقي (ترابي)",
+   "type": "street",
+   "setback": 10,
+   "road_width": 5
+  },
+  {
+   "name": "جار شمالي (بستان زيتون)",
+   "type": "neighbour",
+   "setback": 5
+  },
+  {
+   "name": "الشارع الغربي (المدخل)",
+   "type": "street",
+   "setback": 10,
+   "road_width": 6
+  }
+ ],
+ "rules": {
+  "max_coverage": 0.1,
+  "max_far": 0.1,
+  "max_height": 9,
+  "max_floors": 2
+ },
+ "rule_sources": {
+  "max_coverage": {
+   "status": "assumed",
+   "source": "قيمة مؤقتة محافظة من محلل الموقع، بانتظار محلل الاشتراطات"
+  },
+  "max_far": {
+   "status": "assumed",
+   "source": "قيمة مؤقتة محافظة من محلل الموقع، بانتظار محلل الاشتراطات"
+  },
+  "max_height": {
+   "status": "assumed",
+   "source": "قيمة مؤقتة محافظة من محلل الموقع، بانتظار محلل الاشتراطات"
+  },
+  "max_floors": {
+   "status": "assumed",
+   "source": "طلب العميل: أرضي + أول؛ لم يتحقق من النظام"
+  },
+  "setbacks": {
+   "status": "assumed",
+   "source": "قيمة مؤقتة محافظة من محلل الموقع، بانتظار محلل الاشتراطات"
+  }
+ },
+ "wind": [
+  {
+   "name": "غربية سائدة",
+   "from": 254,
+   "good": true
+  },
+  {
+   "name": "ممطرة شتاءً (مفترض)",
+   "from": 215,
+   "good": false
+  },
+  {
+   "name": "باردة شتاءً (مفترض)",
+   "from": 45,
+   "good": false
+  },
+  {
+   "name": "خماسين حارة (مفترض)",
+   "from": 155,
+   "good": false
+  }
+ ],
+ "views": [
+  {
+   "name": "محور البستان",
+   "bearing": 90,
+   "good": true
+  },
+  {
+   "name": "حديقة ومسبح",
+   "bearing": 130,
+   "good": true
+  },
+  {
+   "name": "زيتون الجار",
+   "bearing": 0,
+   "good": true
+  },
+  {
+   "name": "مبنيا الجار",
+   "bearing": 215,
+   "good": false
+  },
+  {
+   "name": "الشارع والمباني",
+   "bearing": 285,
+   "good": false
+  }
+ ]
+}

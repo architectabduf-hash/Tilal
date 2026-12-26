@@ -51,8 +51,9 @@ def model_hash(m):
 def shape(o):
     if "rect" in o:
         x, y, w, h = o["rect"]
-        return box(x, y, x + w, y + h)
-    return Polygon(o["poly"])
+        # rounded so that 8.6 + 2.8 meets 11.4 exactly; hairline gaps would become walls
+        return box(round(x, 3), round(y, 3), round(x + w, 3), round(y + h, 3))
+    return Polygon([(round(x, 3), round(y, 3)) for x, y in o["poly"]])
 
 
 def polys(g):
@@ -102,6 +103,54 @@ def net(m, f, r):
 def voids(f):
     return unary_union([shape(r) for r in f["rooms"] if r["type"] == "void"]) \
         if any(r["type"] == "void" for r in f["rooms"]) else Polygon()
+
+
+def spiral(r):
+    """Spiral/helical stair parameters: centre, outer and inner radius, start angle, sweep."""
+    x0, y0, x1, y1 = shape(r).bounds
+    s = r.get("spiral", {})
+    cx, cy = s.get("c", [(x0 + x1) / 2, (y0 + y1) / 2])
+    return cx, cy, s.get("d", min(x1 - x0, y1 - y0) - 0.25) / 2, s.get("inner", 0.1), s.get("start", 0), s.get("sweep", 360)
+
+
+def risers(h):
+    return max(4, math.ceil(h / 0.175))
+
+
+def wedge(cx, cy, r0, r1, a0, a1):
+    n = max(2, int(abs(a1 - a0) / 6) + 1)
+    A = [math.radians(a0 + (a1 - a0) * i / n) for i in range(n + 1)]
+    return Polygon([(cx + r1 * math.cos(a), cy + r1 * math.sin(a)) for a in A] +
+                   [(cx + r0 * math.cos(a), cy + r0 * math.sin(a)) for a in reversed(A)]).buffer(0)
+
+
+def stair_hole(m, f):
+    """Opening a floor's slab needs over the stair below."""
+    out = []
+    for r in rooms(f):
+        if r["type"] == "stair":
+            if r.get("stair") == "spiral":
+                cx, cy, R, *_ = spiral(r)
+                out.append(Point(cx, cy).buffer(R, 24).intersection(net(m, f, r)))
+            else:
+                out.append(net(m, f, r))
+    return unary_union(out) if out else Polygon()
+
+
+def canopy(t, sp):
+    return t.get("canopy", sp["canopy"])
+
+
+def focus(m, pad=16):
+    """Window around the house used for zoomed drawings on large plots."""
+    P = plot(m).bounds
+    if not floors(m) or max(P[2] - P[0], P[3] - P[1]) < 60:
+        return P
+    if "focus" in m["landscape"]:
+        x, y, w, h = m["landscape"]["focus"]
+        return x, y, x + w, y + h
+    b = unary_union([outer(m, f) for f in floors(m)]).buffer(pad).bounds
+    return max(P[0], b[0]), max(P[1], b[1]), min(P[2], b[2]), min(P[3], b[3])
 
 
 def walls(m, f):
@@ -180,7 +229,7 @@ def solids(m):
         if i == 0:
             add(o, 0, z, "plinth", "plinth")
         else:
-            add(o.buffer(-0.02, **MITRE).difference(voids(f)), z - SLAB, z, "slab", "slab")
+            add(o.buffer(-0.02, **MITRE).difference(voids(f)).difference(stair_hole(m, f)), z - SLAB, z, "slab", "slab")
         ext, inn = walls(m, f)
         ops = f.get("openings", [])
         cut = unary_union([op_shape(m, f, q) for q in ops]) if ops else Polygon()
@@ -221,6 +270,17 @@ def solids(m):
                 add(LineString([a, b]).buffer(0.04, cap_style="flat"), z0, z1, "frame", "frame")
             for zz in (z0, z1 - 0.05):
                 add(line.buffer(0.04, cap_style="flat"), zz, zz + 0.05, "frame", "frame")
+        for r in rooms(f):
+            if r["type"] == "stair" and r.get("stair") == "spiral" and i + 1 < len(fl):
+                cx, cy, R, r0, a0, sw = spiral(r)
+                n = risers(f["h"])
+                smat = r.get("mat", "slab")
+                for k in range(n - 1):
+                    a, b, zz = a0 + sw * k / (n - 1), a0 + sw * (k + 1) / (n - 1), z + f["h"] * (k + 1) / n
+                    add(wedge(cx, cy, r0, R, a, b), zz - 0.2, zz, smat, "inner")
+                    add(wedge(cx, cy, R - 0.03, R, a, b), zz, zz + 0.95, "guard", "guard")
+                if r0 <= 0.2:
+                    add(Point(cx, cy).buffer(r0), z, top + 1.0, smat, "inner")
         # terraces and balconies
         for r in rooms(f, True):
             g = shape(r).difference(o)
@@ -380,7 +440,8 @@ def areas(m):
                                     area=net(m, f, r).area, dims=dims(net(m, f, r))) for r in f["rooms"]]))
     cov = unary_union([outer(m, f) for f in floors(m)]).area if floors(m) else 0
     g = sum(p["gross"] for p in per)
-    return dict(plot=P, floors=per, gross=g, coverage=cov / P, far=g / P)
+    bal = sum(p["outdoor"] for p in per[1:])
+    return dict(plot=P, floors=per, gross=g, balconies=bal, total=g + bal, coverage=cov / P, far=g / P)
 
 
 def dims(g):

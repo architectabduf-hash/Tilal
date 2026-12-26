@@ -4,7 +4,7 @@ from html import escape as E
 from vlib import *
 
 HERE = Path(__file__).resolve().parent
-RULES = {"max_coverage": ("نسبة البناء", "%"), "max_far": ("معامل البناء FAR", ""), "max_height": ("الارتفاع الأقصى", "م"), "max_floors": ("عدد الطوابق", "")}
+RULES = {"max_coverage": ("نسبة البناء", "%"), "max_far": ("معامل البناء FAR", ""), "max_height": ("الارتفاع الأقصى", "م"), "max_floors": ("عدد الطوابق", ""), "max_total": ("المساحة مع البلاكين", "")}
 
 
 def font_css():
@@ -108,9 +108,9 @@ def build(m):
 
     # ---- regulations
     ru, src = m["site"].get("rules", {}), m["site"].get("rule_sources", {})
-    act = {"max_coverage": A["coverage"], "max_far": A["far"], "max_height": top_z(m), "max_floors": len(F)}
+    act = {"max_coverage": A["coverage"], "max_far": A["far"], "max_height": top_z(m), "max_floors": len(F), "max_total": A["total"]}
     st = lambda k: "موثق" if src.get(k, {}).get("status") == "verified" else '<span class="warn">مفترض — يلزم تأكيده</span>'
-    fm = lambda k, v: f"{v*100:.0f}%" if k == "max_coverage" else f"{v:.2f}" if k == "max_far" else f"{v:.2f} م" if k == "max_height" else str(v)
+    fm = lambda k, v: f"{v*100:.0f}%" if k == "max_coverage" else f"{v:.2f}" if k == "max_far" else f"{v:.0f} م²" if k == "max_total" else f"{v:.2f} م" if k == "max_height" else str(v)
     rows = "".join(f'<tr><td>{RULES[k][0]}</td><td class="n">{fm(k, ru[k])}</td><td class="n">{fm(k, act[k])}</td><td>{st(k)}</td><td>{E(src.get(k, {}).get("source", ""))}</td></tr>' for k in RULES if k in ru)
     pc = m["site"]["plot"]
     for i, e in enumerate(m["site"]["edges"]):
@@ -119,7 +119,11 @@ def build(m):
     page(f'<div class="g t">{txt("regulations", "الاشتراطات")}</div><div><table><tr><th>البند</th><th>المسموح</th><th>المصمم</th><th>الحالة</th><th>المصدر</th></tr>{rows}</table></div></div>')
 
     # ---- drawings
-    page(f'<div class="g t">{txt("masterplan", "الموقع العام")}</div>{svg("02-site")}</div>')
+    if (d / "drawings" / "03-site-villa.svg").exists():
+        page(f'<h2>الموقع العام</h2><div class="g" style="height:216mm">{svg("02-site")}</div>')
+        page(f'<div class="g t">{txt("masterplan", "الفيلا وحديقتها")}</div>{svg("03-site-villa")}</div>')
+    else:
+        page(f'<div class="g t">{txt("masterplan", "الموقع العام")}</div>{svg("02-site")}</div>')
     pt = B.get("plans", {})
     for i, f in enumerate(F):
         fa = A["floors"][i]

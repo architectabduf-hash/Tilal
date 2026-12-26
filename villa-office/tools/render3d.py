@@ -85,14 +85,28 @@ def trees(m):
     rnd = random.Random(7)
     trunk = material("trunk", "#7a6248", .95)
     sp = {s["id"]: s for s in m["landscape"].get("species", [])}
-    for t in m["landscape"].get("trees", []):
+    made = {}
+    for t in m["landscape"].get("trees", []) + m["landscape"].get("context_trees", []):
         s = sp[t["species"]]
+        key = (s["id"], rnd.randrange(3))
+        grow = canopy(t, s) / s["canopy"]
+        if key in made:  # instances share mesh data, so an orchard stays light
+            for src in made[key]:
+                o = src.copy()
+                o.location = (t["x"], t["y"], 0)
+                o.rotation_euler.z, o.scale = rnd.uniform(0, 6.28), (grow, grow, .55 + .45 * grow)
+                bpy.context.collection.objects.link(o)
+            continue
         H, R = s["height"] * rnd.uniform(.92, 1.08), s["canopy"] / 2
+        place, t = t, dict(t, x=0, y=0)
         leaf = bpy.data.materials.get("leaf_" + s["id"]) or material("leaf_" + s["id"], s.get("color", "#7f9a5a"), .7, "green")
         palm = s.get("form") == "palm"
         th = H * (.82 if palm else .5)
-        bpy.ops.mesh.primitive_cone_add(vertices=10, radius1=.2 if palm else .14, radius2=.14 if palm else .07, depth=th, location=(t["x"], t["y"], th / 2))
-        bpy.context.object.data.materials.append(trunk)
+        bpy.ops.mesh.primitive_cone_add(vertices=10, radius1=.2 if palm else .14, radius2=.14 if palm else .07, depth=th, location=(0, 0, th / 2))
+        stem = bpy.context.object
+        stem.data.transform(stem.matrix_basis)
+        stem.matrix_basis.identity()
+        stem.data.materials.append(trunk)
         V, Fc = [], []
         if palm:
             for i in range(34):
@@ -122,7 +136,9 @@ def trees(m):
                     o.rotate(e)
                     V.append(tuple(c + o))
                 Fc.append((n, n + 1, n + 2, n + 3))
-        mesh("tree", V, Fc, leaf)
+        made[key] = (stem, mesh("tree", V, Fc, leaf))
+        for o in made[key]:
+            o.location, o.scale = (place["x"], place["y"], 0), (grow, grow, .55 + .45 * grow)
 
 
 def build(m):
@@ -134,8 +150,17 @@ def build(m):
             for t in r.get("furniture", []):
                 x, y, w, h = t["rect"]
                 items.append(dict(poly=box(x, y, x + w, y + h), z0=f["z"], z1=f["z"] + FURN_H.get(t["kind"], .8), mat="_furn", tag="furn"))
-    big = plot(m).buffer(60, **MITRE).difference(plot(m))
-    items.append(dict(poly=big, z0=-.5, z1=-.12, mat="road", tag="context"))
+    P, pc = plot(m), m["site"]["plot"]
+    big = P.buffer(90, **MITRE).difference(P)
+    for i, e in enumerate(m["site"]["edges"]):
+        if e.get("type") == "street":
+            a, b = Vector(pc[i]), Vector(pc[(i + 1) % len(pc)])
+            u = (b - a).normalized() * 90
+            strip = LineString([a - u, b + u]).buffer(e.get("road_width", 8), cap_style="flat").difference(P)
+            items += [dict(poly=p, z0=-.5, z1=-.08, mat="road", tag="context") for p in polys(strip.intersection(big))]
+            big = big.difference(strip)
+    items += [dict(poly=p, z0=-.5, z1=-.02, mat=m["landscape"].get("context_mat", "ground"), tag="context") for p in polys(big)]
+    items += [dict(poly=shape(n), z0=0, z1=n.get("h", 4), mat=n.get("mat", "boundary"), tag="context") for n in m["site"].get("neighbours", [])]
     custom = m["facade"].get("materials", {})
     G = {}
     for s in items:
@@ -202,7 +227,10 @@ def light(m, cam):
                 o.location = (c.x, c.y, f["z"] + f["h"] - SLAB - .1)
                 bpy.context.collection.objects.link(o)
         if mood in ("dusk", "night"):
+            near = outer(m, floors(m)[0]).buffer(32)
             for t in m["landscape"].get("trees", []):
+                if not near.contains(Point(t["x"], t["y"])):
+                    continue
                 L = bpy.data.lights.new("up", "SPOT")
                 L.energy, L.color, L.spot_size = 90, (1, .8, .55), 1.0
                 o = bpy.data.objects.new("up", L)
