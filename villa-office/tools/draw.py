@@ -309,7 +309,7 @@ def site_plan(m, win=None):
     gt = m["landscape"].get("boundary", {}).get("gates", [])
     for g in gt:
         gx = (g["a"][0] + g["b"][0]) / 2
-        if win is None and u >= 2 and g["a"][0] == g["b"][0]:
+        if win is None and u >= 2 and abs(g["a"][0] - g["b"][0]) < abs(g["a"][1] - g["b"][1]):
             gx += 3.6 * u * (1 if gx < (x0 + x1) / 2 else -1)  # keep clear of the street name
         s.text(gx, (g["a"][1] + g["b"][1]) / 2 + .55, g["name"], 11, w=600, halo="#fff")
     north(s, m, x1 + 2 * u, y1 + 1.6 * u, .9 * u)
