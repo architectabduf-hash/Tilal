@@ -1,5 +1,5 @@
 """A3 landscape PDF booklet assembled from the model, drawings, renders and book.json texts."""
-import base64, json, subprocess, sys
+import base64, json, re, subprocess, sys
 from html import escape as E
 from vlib import *
 
@@ -54,7 +54,7 @@ def build(m):
             print(f"استُبعد الرندر {r['file']}: قديم أو لم يجتز المراجعة", file=sys.stderr)
     pj, A = m["plan"]["project"], areas(m)
     pages = []
-    name = pj["name_ar"]
+    name = B.get("name") or pj["name_ar"]
 
     def page(body, cls=""):
         ft = "" if cls else f'<div class="ft"><span>{E(name)}</span><span class="n">{len(pages)+1}</span></div>'
@@ -74,6 +74,13 @@ def build(m):
         return f'<img src="{E(r)}">'
 
     # ---- cover
+    if (d / "cover.html").exists():
+        used = re.findall(r'(?:src="|url\(["\']?)(renders/[^"\')]+)', (d / "cover.html").read_text("utf-8"))
+    else:
+        used = [B.get("cover", {}).get("image")]
+    for u in used:
+        if u and u.startswith("renders/") and u not in [r["file"] for r in good]:
+            sys.exit(f"صورة الغلاف {u} قديمة أو لم تجتز المراجعة")
     c = B.get("cover", {})
     if (d / "cover.html").exists():
         pages.append(f'<section class="p cv" style="padding:0">{(d / "cover.html").read_text("utf-8")}</section>')
@@ -98,7 +105,7 @@ def build(m):
 
     # ---- concept
     F = floors(m)
-    facts = [("مساحة الأرض", f"{A['plot']:.0f} م²"), ("مساحة البناء", f"{A['gross']:.0f} م²"), ("نسبة البناء", f"{A['coverage']*100:.0f}%"),
+    facts = [("مساحة الأرض", f"{A['plot']:.0f} م²"), ("مساحة البناء", f"{A['gross']:.0f} م²"), ("نسبة البناء", f"{A['coverage']*100:.{0 if A['coverage'] >= .1 else 1}f}%"),
              ("الطوابق", str(len(F))), ("غرف النوم", str(sum(r["type"] in ("bedroom", "master") for f in F for r in f["rooms"])))]
     tb = "<table>" + "".join(f'<tr><td>{a}</td><td class="big n">{b}</td></tr>' for a, b in facts) + "</table>"
     hero = next((r["file"] for r in good if r.get("role") == "concept"), good[0]["file"] if good else None)
@@ -108,15 +115,17 @@ def build(m):
 
     # ---- regulations
     ru, src = m["site"].get("rules", {}), m["site"].get("rule_sources", {})
-    act = {"max_coverage": A["coverage"], "max_far": A["far"], "max_height": top_z(m), "max_floors": len(F), "max_total": A["total"]}
-    st = lambda k: "موثق" if src.get(k, {}).get("status") == "verified" else '<span class="warn">مفترض — يلزم تأكيده</span>'
-    fm = lambda k, v: f"{v*100:.0f}%" if k == "max_coverage" else f"{v:.2f}" if k == "max_far" else f"{v:.0f} م²" if k == "max_total" else f"{v:.2f} م" if k == "max_height" else str(v)
-    rows = "".join(f'<tr><td>{RULES[k][0]}</td><td class="n">{fm(k, ru[k])}</td><td class="n">{fm(k, act[k])}</td><td>{st(k)}</td><td>{E(src.get(k, {}).get("source", ""))}</td></tr>' for k in RULES if k in ru)
+    act = {"max_coverage": A["coverage"], "max_far": A["far"], "max_height": high_z(m), "max_floors": len(F), "max_total": A["total"]}
+    ov = B.get("sources", {})
+    ssrc = lambda k: ov.get(k) or src.get(k, {}).get("source", "")
+    st = lambda k: "طلب العميل" if src.get(k, {}).get("source", "").startswith("طلب العميل") else "موثق" if src.get(k, {}).get("status") == "verified" else '<span class="warn">مفترض — يلزم تأكيده</span>'
+    fm = lambda k, v: f"{v*100:.{0 if v >= .1 else 1}f}%" if k == "max_coverage" else f"{v:.{2 if v >= .1 else 4}f}" if k == "max_far" else f"{v:.0f} م²" if k == "max_total" else f"{v:.2f} م" if k == "max_height" else str(v)
+    rows = "".join(f'<tr><td>{RULES[k][0]}</td><td class="n">{fm(k, ru[k])}</td><td class="n">{fm(k, act[k])}</td><td>{st(k)}</td><td>{E(ssrc(k))}</td></tr>' for k in RULES if k in ru)
     pc = m["site"]["plot"]
     for i, e in enumerate(m["site"]["edges"]):
         ln = LineString([pc[i], pc[(i + 1) % len(pc)]])
-        rows += f'<tr><td>ارتداد {E(e["name"])}</td><td class="n">{e["setback"]:.2f} م</td><td class="n">{min(outer(m, f).distance(ln) for f in F):.2f} م</td><td>{st("setbacks")}</td><td>{E(src.get("setbacks", {}).get("source", ""))}</td></tr>'
-    page(f'<div class="g t">{txt("regulations", "الاشتراطات")}</div><div><table><tr><th>البند</th><th>المسموح</th><th>المصمم</th><th>الحالة</th><th>المصدر</th></tr>{rows}</table></div></div>')
+        rows += f'<tr><td>ارتداد {E(e["name"])}</td><td class="n">{e["setback"]:.2f} م</td><td class="n">{min(outer(m, f).distance(ln) for f in F):.2f} م</td><td>{st("setbacks")}</td><td>{E(ssrc("setbacks"))}</td></tr>'
+    page(f'<div class="g t">{txt("regulations", "الاشتراطات")}</div><div><table><tr><th>البند</th><th>الحد</th><th>المصمم</th><th>الحالة</th><th>المصدر</th></tr>{rows}</table></div></div>')
 
     # ---- drawings
     if (d / "drawings" / "03-site-villa.svg").exists():
@@ -129,7 +138,7 @@ def build(m):
         fa = A["floors"][i]
         note = f'<h2>{E(f["name"])}</h2><p>{E(pt.get(f["id"], ""))}</p><h3>المساحات</h3><table>' + "".join(
             f'<tr><td>{E(r["name"])}</td><td class="n">{r["area"]:.1f} م²</td></tr>' for r in fa["rooms"] if r["type"] != "void") + \
-            f'<tr><th>إجمالي الطابق</th><th class="n">{fa["gross"]:.1f} م²</th></tr></table>'
+            f'<tr><th>إجمالي البناء المغلق</th><th class="n">{fa["gross"]:.1f} م²</th></tr></table>'
         page(f'<div class="g t"><div style="line-height:1.5">{note}</div>{svg(f"1{i}-plan-{f["id"]}")}</div>')
     S = list(SIDES)
     for a in (0, 2):
@@ -139,7 +148,7 @@ def build(m):
         if columns(m, f["id"]):
             extra = ""
             if i == 0:
-                extra = "".join(f"<h3>بروز {c['length']:.2f} م</h3><p>{E(c['solution'])}</p>" for c in m["structure"].get("cantilevers", []))
+                extra = "".join(f"<h3>بروز {c['length']:.2f} م</h3><p>{E(B.get("cantilever") or c['solution'])}</p>" for c in m["structure"].get("cantilevers", []))
             page(f'<div class="g t">{txt("structure", "النظام الإنشائي") if i == 0 else "<div><h2>النظام الإنشائي</h2>"}<h3>{E(f["name"])}</h3>{extra}</div>{svg(f"4{i}-structure-{f["id"]}")}</div>')
 
     # ---- landscape and materials
@@ -148,9 +157,9 @@ def build(m):
         cnt[t["species"]] = cnt.get(t["species"], 0) + 1
     rows = "".join(f'<tr><td>{E(s["name"])}</td><td dir="ltr" style="text-align:right"><i>{E(s.get("latin", ""))}</i></td><td class="n">{cnt.get(s["id"], 0) or s.get("qty", "")}</td><td class="n">{s["height"]} م</td><td class="n">{s["canopy"]} م</td><td>{E(s.get("why", ""))}</td></tr>' for s in m["landscape"].get("species", []))
     gimg = next((r["file"] for r in good if r.get("role") == "landscape"), None)
-    page(f'<div class="g t">{txt("landscape", "الحديقة والمسبح")}</div><div><table><tr><th>النبات</th><th>الاسم العلمي</th><th>العدد</th><th>الارتفاع</th><th>التاج</th><th>سبب الاختيار</th></tr>{rows}</table>' +
-         (f'<div class="d" style="height:120mm;margin-top:8mm">{img(gimg)}</div>' if gimg else "") + "</div></div>")
-    ms = [v for k, v in m["facade"].get("materials", {}).items() if v.get("name")][:8]
+    page(f'<div class="g t">{txt("landscape", "الحديقة والمسبح")}</div><div style="display:flex;flex-direction:column;min-height:0"><table><tr><th>النبات</th><th>الاسم العلمي</th><th>العدد</th><th>الارتفاع</th><th>التاج</th><th>سبب الاختيار</th></tr>{rows}</table>' +
+         (f'<div class="d" style="flex:1;min-height:0;margin-top:8mm">{img(gimg)}</div>' if gimg else "") + "</div></div>")
+    ms = list({v["name"]: v for v in reversed([v for v in m["facade"].get("materials", {}).values() if v.get("name")])}.values())[::-1][:8]
     if ms:
         page(f'{txt("facade", "الخامات والواجهات")}</div><div class="sw" style="margin-top:8mm">' + "".join(f'<div><i style="background:{v["color"]}"></i><b>{E(v["name"])}</b></div>' for v in ms) + "</div>")
     for r in good:
@@ -162,7 +171,7 @@ def build(m):
     if cf.exists():
         ck = json.loads(cf.read_text("utf-8"))
         if ck["model_hash"] == h:
-            open_ = [f["message"] for f in ck["findings"]]
+            open_ = [f["message"] for f in ck["findings"] if f["code"] != "REG-ASSUMED"]
     lis = "".join(f"<li>{E(x)}</li>" for x in B.get("notes", []) + open_[:22])
     page(f'<div class="g t"><div><h2>ملاحظات قبل التنفيذ</h2><p>هذه دراسة معمارية أولية. الأعمدة والكمرات مقترحة للتنسيق المعماري وليست حساباً إنشائياً، ويلزم اعتمادها واعتماد الاشتراطات من مكتب مرخص والجهة المختصة قبل الترخيص والتنفيذ.</p></div><div><h3 style="margin-top:0">نقاط مفتوحة</h3><ul style="columns:2;column-gap:12mm;font-size:11pt">{lis or "<li>لا توجد</li>"}</ul></div></div>')
 

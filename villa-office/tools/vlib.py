@@ -143,6 +143,12 @@ def canopy(t, sp):
     return t.get("canopy", sp["canopy"])
 
 
+def high_z(m):
+    """Highest built point over the house: parapet or any solid standing above it."""
+    o = outer(m, floors(m)[-1])
+    return max([top_z(m)] + [s["z1"] for s in solids(m) if s["poly"].intersection(o).area > .02])
+
+
 def focus(m, pad=16):
     """Window around the house used for zoomed drawings on large plots."""
     P = plot(m).bounds

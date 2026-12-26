@@ -301,6 +301,8 @@ def site_plan(m, win=None):
         for q in m["landscape"].get(k, []):
             if q.get("label", k == "water"):
                 c = shape(q).representative_point()
+                if win is None and u >= 2 and box(*focus(m)).contains(c):
+                    continue  # labelled on the enlarged villa sheet
                 s.text(c.x, c.y, q["name"], 13, w=600, halo="#ffffffcc")
     c = outer(m, fl[-1]).representative_point()
     s.text(c.x, c.y, "الفيلا", 17 if u < 2 else 12, w=600, halo="#fff")
@@ -554,7 +556,7 @@ def elevation(m, side):
 
 def levels(s, m, u, u2):
     L = [(0, "الأرض")] + [(f["z"], f["name"]) for f in floors(m)] + \
-        [(floors(m)[-1]["z"] + floors(m)[-1]["h"], "السطح"), (top_z(m), "الدروة")]
+        [(floors(m)[-1]["z"] + floors(m)[-1]["h"], "السطح"), (high_z(m), "أعلى نقطة" if high_z(m) > top_z(m) + .02 else "الدروة")]
     last = -9
     for z, n in L:
         s.line((u2 + 1.6, z), (u + .7, z), MID, .8, "10 4")
@@ -644,7 +646,7 @@ def shadows(m):
                 k.poly(sh.intersection(plot(m).buffer(2.4)), "#23222e", op=.42)
             k.poly(unary_union([outer(m, f) for f in floors(m)]), "#fff", INK, 1.4)
             hh = f"{int(h)}:{round((h % 1) * 60):02d}"
-            k.text((x0 + x1) / 2, y0 - 1.6, f"{lab} — {hh}  (ارتفاع الشمس {alt:.0f}°)", 15, w=600)
+            k.text((x0 + x1) / 2, y0 - 1.6, f"{lab} — {hh}  (ارتفاع الشمس {alt:.0f}°)", max(15, min(34, W * 14 / 26)), w=600)
             dx, dy = plan_dir(m, az)
             C = Point((x0 + x1) / 2, (y0 + y1) / 2)
             k.circle(C.x + dx * (x1 - x0) * .56, C.y + dy * (y1 - y0) * .54, .7, "#eaa21b", "#fff", 1.5)
