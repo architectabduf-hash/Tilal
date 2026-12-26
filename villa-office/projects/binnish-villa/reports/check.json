@@ -1,5 +1,5 @@
 {
- "model_hash": "9b499a1992e7",
+ "model_hash": "2ab594fddf6c",
  "stage": "design",
  "errors": 0,
  "warnings": 9,
@@ -48,15 +48,15 @@
   },
   {
    "severity": "WARN",
-   "code": "SUN-W",
-   "owner": "architect",
-   "message": "الطعام (الطابق الأرضي): شمس الشتاء ضعيفة 3م²·س في 21 ديسمبر"
+   "code": "CAMERA",
+   "owner": "visualizer",
+   "message": "الكاميرا entrance داخل تاج شجرة ميس"
   },
   {
    "severity": "WARN",
-   "code": "SUN-S",
+   "code": "SUN-W",
    "owner": "architect",
-   "message": "الطعام (الطابق الأرضي): شمس صيف زائدة 8م²·س في 21 يوليو مقابل 3 شتاءً"
+   "message": "الطعام (الطابق الأرضي): شمس الشتاء ضعيفة 2م²·س في 21 ديسمبر"
   }
  ]
 }
