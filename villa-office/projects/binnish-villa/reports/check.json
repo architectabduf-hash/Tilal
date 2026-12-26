@@ -1,0 +1,62 @@
+{
+ "model_hash": "dc42d86be1c2",
+ "stage": "design",
+ "errors": 0,
+ "warnings": 9,
+ "findings": [
+  {
+   "severity": "WARN",
+   "code": "REG-ASSUMED",
+   "owner": "regulations-analyst",
+   "message": "«max_coverage» قيمة مفترضة وليست موثقة من مصدر رسمي — يلزم تأكيدها من البلدية/المطور"
+  },
+  {
+   "severity": "WARN",
+   "code": "REG-ASSUMED",
+   "owner": "regulations-analyst",
+   "message": "«max_far» قيمة مفترضة وليست موثقة من مصدر رسمي — يلزم تأكيدها من البلدية/المطور"
+  },
+  {
+   "severity": "WARN",
+   "code": "REG-ASSUMED",
+   "owner": "regulations-analyst",
+   "message": "«max_height» قيمة مفترضة وليست موثقة من مصدر رسمي — يلزم تأكيدها من البلدية/المطور"
+  },
+  {
+   "severity": "WARN",
+   "code": "REG-ASSUMED",
+   "owner": "regulations-analyst",
+   "message": "«setbacks» قيمة مفترضة وليست موثقة من مصدر رسمي — يلزم تأكيدها من البلدية/المطور"
+  },
+  {
+   "severity": "WARN",
+   "code": "SIZE",
+   "owner": "architect",
+   "message": "الطابق الأرضي: الدرج الحلزوني مساحته 7.7م² والحد العملي 8م²"
+  },
+  {
+   "severity": "WARN",
+   "code": "SIZE",
+   "owner": "architect",
+   "message": "الطابق الأول: الدرج الحلزوني مساحته 7.7م² والحد العملي 8م²"
+  },
+  {
+   "severity": "WARN",
+   "code": "WET",
+   "owner": "architect",
+   "message": "غسيل وبياضات (الطابق الأول) فوق المطبخ — يلزم عزل ومسار صرف مدروس"
+  },
+  {
+   "severity": "WARN",
+   "code": "SUN-W",
+   "owner": "architect",
+   "message": "الطعام (الطابق الأرضي): شمس الشتاء ضعيفة 2م²·س في 21 ديسمبر"
+  },
+  {
+   "severity": "WARN",
+   "code": "SUN-S",
+   "owner": "architect",
+   "message": "الطعام (الطابق الأرضي): شمس صيف زائدة 16م²·س في 21 يوليو مقابل 2 شتاءً"
+  }
+ ]
+}
