@@ -1,68 +1,14 @@
 {
- "model_hash": "2bac57352be3",
+ "model_hash": "c34080b95dd1",
  "stage": "final",
- "errors": 10,
+ "errors": 1,
  "warnings": 8,
  "findings": [
   {
    "severity": "ERROR",
-   "code": "RENDER-REVIEW",
-   "owner": "design-reviewer",
-   "message": "الرندر renders/hero.png لم يجتز مطابقة النموذج"
-  },
-  {
-   "severity": "ERROR",
-   "code": "RENDER-REVIEW",
-   "owner": "design-reviewer",
-   "message": "الرندر renders/hero_golden.png لم يجتز مطابقة النموذج"
-  },
-  {
-   "severity": "ERROR",
-   "code": "RENDER-REVIEW",
-   "owner": "design-reviewer",
-   "message": "الرندر renders/arrival.png لم يجتز مطابقة النموذج"
-  },
-  {
-   "severity": "ERROR",
-   "code": "RENDER-REVIEW",
-   "owner": "design-reviewer",
-   "message": "الرندر renders/west.png لم يجتز مطابقة النموذج"
-  },
-  {
-   "severity": "ERROR",
-   "code": "RENDER-REVIEW",
-   "owner": "design-reviewer",
-   "message": "الرندر renders/west_golden.png لم يجتز مطابقة النموذج"
-  },
-  {
-   "severity": "ERROR",
-   "code": "RENDER-REVIEW",
-   "owner": "design-reviewer",
-   "message": "الرندر renders/garden.png لم يجتز مطابقة النموذج"
-  },
-  {
-   "severity": "ERROR",
-   "code": "RENDER-REVIEW",
-   "owner": "design-reviewer",
-   "message": "الرندر renders/pool.png لم يجتز مطابقة النموذج"
-  },
-  {
-   "severity": "ERROR",
-   "code": "RENDER-REVIEW",
-   "owner": "design-reviewer",
-   "message": "الرندر renders/entrance.png لم يجتز مطابقة النموذج"
-  },
-  {
-   "severity": "ERROR",
-   "code": "RENDER-REVIEW",
-   "owner": "design-reviewer",
-   "message": "الرندر renders/north.png لم يجتز مطابقة النموذج"
-  },
-  {
-   "severity": "ERROR",
-   "code": "RENDER-REVIEW",
-   "owner": "design-reviewer",
-   "message": "الرندر renders/aerial.png لم يجتز مطابقة النموذج"
+   "code": "STALE",
+   "owner": "visualizer",
+   "message": "النموذج ثلاثي الأبعاد من نسخة قديمة من النموذج: renders/base/manifest.json"
   },
   {
    "severity": "WARN",

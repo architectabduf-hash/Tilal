@@ -48,6 +48,8 @@ CASES = {
     "TREE": lambda m: m["landscape"]["trees"][0].update(x=12, y=25),
     "MATERIAL": lambda m: m["facade"]["features"][0].update(mat="marble"),
     "SHEAR-OPENING": lambda m: m["structure"].update(shear_walls=[dict(id="X", rect=[o["a"][0], o["a"][1] - .1, 1, .2], floors=["G"]) for o in m["plan"]["floors"][0]["openings"]]),
+    "WALL-PATH": lambda m: (m["landscape"]["paving"].append({"name": "درب", "rect": [1, 1, 1.2, 4], "mat": "paving"}),
+                            m["facade"].setdefault("features", []).append({"id": "low", "kind": "box", "rect": [0.5, 3, 3, .4], "z0": 0, "z1": .45, "mat": "stone"})),
     "LANDING": lambda m: room(m, "stairF").update(stair="spiral"),
     "BATH-CLEAR": lambda m: narrow_bath(m),
     "WET-SIDE": lambda m: m["site"]["rules"].update(wet_avoid=["north", "east", "south", "west"]),

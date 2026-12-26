@@ -5,6 +5,20 @@ from shapely.ops import unary_union
 from vlib import *
 
 
+def blocked_paths(m):
+    """Low walls that cut a walking surface in two: (wall id, surface name)."""
+    lows = [(q.get("id", ""), shape(q), q.get("mat")) for q in m["facade"].get("features", [])
+            if q.get("kind") == "box" and q.get("z0", 0) < .3 and .15 < q.get("z1", 0) < 2.2]
+    out = []
+    for p in m["landscape"].get("paving", []):
+        g = shape(p)
+        for i, w, mat in lows:
+            if mat != p.get("mat") and g.intersects(w) and not g.within(w.buffer(.05)):
+                if len([k for k in polys(g.difference(w)) if k.area > .5]) > len(polys(g)):
+                    out.append((i, p["name"]))
+    return out
+
+
 def bath_passage(g, r, ops):
     """Widest person (circle diameter) that can go from a door to every fixture; 0 if even 0.4 m fails."""
     F = [(q["kind"], box(q["rect"][0], q["rect"][1], q["rect"][0] + q["rect"][2], q["rect"][1] + q["rect"][3])) for q in r.get("furniture", [])]
@@ -366,6 +380,8 @@ def run(m, stage="design"):
             if g.distance(P.exterior) < 1.5:
                 add("WARN", "POOL", "landscape-designer", f"{w['name']} يبعد {g.distance(P.exterior):.2f}م عن حد الأرض — تأكد من الاشتراط")
     species = {s["id"]: s for s in ls.get("species", [])}
+    for i, n in blocked_paths(m):
+        add("ERROR", "WALL-PATH", "landscape-designer", f"الجدار {i} يقطع «{n}» — افتح فيه ممراً")
     for t in ls.get("trees", []):
         pt = Point(t["x"], t["y"])
         s = species.get(t["species"])

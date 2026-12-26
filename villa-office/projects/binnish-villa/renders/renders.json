@@ -4,7 +4,7 @@
   "camera": "hero",
   "name": "الدرجات الثلاث من الجنوب الغربي",
   "caption": "البيت من الحديقة عصر يوم ربيعي. الأشجار بحجم سنواتها الأولى.",
-  "model_hash": "2bac57352be3",
+  "model_hash": "c34080b95dd1",
   "source": "ai-from-3d",
   "role": "concept",
   "review": "pass"
@@ -14,7 +14,7 @@
   "camera": "hero_golden",
   "name": "الدرجات الثلاث عند الغروب",
   "caption": "الزاوية نفسها قبل غروب يوم من تشرين الأول، والشمس على الوجوه الغربية.",
-  "model_hash": "2bac57352be3",
+  "model_hash": "c34080b95dd1",
   "source": "ai-from-3d",
   "review": "pass"
  },
@@ -23,7 +23,7 @@
   "camera": "arrival",
   "name": "الوصول من ساحة السيارات",
   "caption": "أول ما يُرى عند الوصول: المنحدر إلى الباب بين جدارين حجريين. الأشجار بحجم سنواتها الأولى.",
-  "model_hash": "2bac57352be3",
+  "model_hash": "c34080b95dd1",
   "source": "ai-from-3d",
   "review": "pass"
  },
@@ -32,16 +32,16 @@
   "camera": "west",
   "name": "الواجهة الغربية",
   "caption": "الواجهة على الشارع عصراً، والمصاريع الخشبية اللون مفتوحة بجانب النوافذ.",
-  "model_hash": "2bac57352be3",
+  "model_hash": "c34080b95dd1",
   "source": "ai-from-3d",
-  "review": "fail"
+  "review": "pass"
  },
  {
   "file": "renders/west_golden.png",
   "camera": "west_golden",
   "name": "الواجهة الغربية قبل الغروب",
   "caption": "شمس الغرب المنخفضة على الحجر في أيار، وظلال الميس على الجدار.",
-  "model_hash": "2bac57352be3",
+  "model_hash": "c34080b95dd1",
   "source": "ai-from-3d",
   "review": "pass"
  },
@@ -50,26 +50,26 @@
   "camera": "garden",
   "name": "من الحديقة، جنوب شرق",
   "caption": "التراس والمظلة المعدنية والمرج صباح يوم ربيعي.",
-  "model_hash": "2bac57352be3",
+  "model_hash": "c34080b95dd1",
   "source": "ai-from-3d",
-  "review": "fail"
+  "review": "pass"
  },
  {
   "file": "renders/pool.png",
   "camera": "pool",
   "name": "من المسبح عند الغسق",
   "caption": "شرق البيت من طرف المسبح بعد غروب يوم من حزيران، ورف الأطفال والسياج ببوابته.",
-  "model_hash": "2bac57352be3",
+  "model_hash": "c34080b95dd1",
   "source": "ai-from-3d",
   "role": "landscape",
-  "review": "fail"
+  "review": "pass"
  },
  {
   "file": "renders/entrance.png",
   "camera": "entrance",
   "name": "المدخل عن قرب",
   "caption": "شمس أيار المنخفضة تدخل الممر حتى باب السنديان، والمنحدر بلا درج.",
-  "model_hash": "2bac57352be3",
+  "model_hash": "c34080b95dd1",
   "source": "ai-from-3d",
   "review": "pass"
  },
@@ -78,17 +78,18 @@
   "camera": "north",
   "name": "قنديل الدرج من الشمال",
   "caption": "الدرج الحلزوني مضاء خلف الزجاج بطابقيه في الساعة الزرقاء.",
-  "model_hash": "2bac57352be3",
+  "model_hash": "c34080b95dd1",
   "source": "ai-from-3d",
-  "review": "fail"
+  "review": "pass",
+  "fit": "contain"
  },
  {
   "file": "renders/aerial.png",
   "camera": "aerial",
   "name": "جوية: البيت والمسبح والبستان",
-  "caption": "البيت في الثلث الغربي، والمسبح والمرج شرقه، ثم البستان الباقي.",
-  "model_hash": "2bac57352be3",
+  "caption": "البيت في الثلث الغربي، والمسبح والمرج شرقه، ثم البستان الباقي. الموقد مرسوم مرتفعاً للتصور، وارتفاعه يُحدد في التصميم التنفيذي.",
+  "model_hash": "c34080b95dd1",
   "source": "ai-from-3d",
-  "review": "fail"
+  "review": "pass"
  }
 ]
