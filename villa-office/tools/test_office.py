@@ -41,6 +41,7 @@ CASES = {
     "TREE": lambda m: m["landscape"]["trees"][0].update(x=12, y=25),
     "MATERIAL": lambda m: m["facade"]["features"][0].update(mat="marble"),
     "WET-SIDE": lambda m: m["site"]["rules"].update(wet_avoid=["north", "east", "south", "west"]),
+    "ROOM-MIN": lambda m: m["site"]["rules"].update(client_min=dict(majlis=dict(area=90, width=4))),
     "WINDOW-SIDE": lambda m: m["site"]["rules"].update(window_prefer=dict(side="west", share=1)),
     "CAMERA": lambda m: m["facade"]["cameras"][0].update(eye=[12, 15, 1.7]),
 }

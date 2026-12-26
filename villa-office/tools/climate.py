@@ -161,6 +161,13 @@ def client_rules(m):
     for f in vlib.floors(m):
         edge = vlib.indoor(f).boundary
         for r in vlib.rooms(f):
+            lim = ru.get("client_min", {}).get(r["type"])
+            if lim:
+                from check import rmin
+                g = vlib.net(m, f, r)
+                w = rmin(g)
+                if g.area < lim["area"] - .05 or w < lim["width"] - .02:
+                    F.append(("ERROR", "ROOM-MIN", f"{r['name']} ({f['name']}) صافيه {g.area:.1f}م² وعرضه {w:.2f}م، والمطلوب {lim['area']}م² وعرض {lim['width']}م"))
             if r["type"] in ("bath", "wc", "laundry"):
                 c = list(vlib.shape(r).exterior.coords)
                 for a, b in zip(c, c[1:]):

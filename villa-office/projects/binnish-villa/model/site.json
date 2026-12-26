@@ -79,6 +79,16 @@
   "window_prefer": {
    "side": "west",
    "share": 0.7
+  },
+  "client_min": {
+   "majlis": {
+    "area": 30,
+    "width": 4
+   },
+   "living": {
+    "area": 30,
+    "width": 4
+   }
   }
  },
  "rule_sources": {
@@ -117,6 +127,10 @@
   "window_prefer": {
    "status": "verified",
    "source": "طلب العميل: أغلب الغرف لها شباك غربي"
+  },
+  "client_min": {
+   "status": "verified",
+   "source": "طلب العميل"
   }
  },
  "wind": [
