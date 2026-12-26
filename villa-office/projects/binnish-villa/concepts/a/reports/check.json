@@ -1,0 +1,38 @@
+{
+ "model_hash": "fe01a49256aa",
+ "stage": "concept",
+ "errors": 0,
+ "warnings": 5,
+ "findings": [
+  {
+   "severity": "WARN",
+   "code": "REG-ASSUMED",
+   "owner": "regulations-analyst",
+   "message": "«max_coverage» قيمة مفترضة وليست موثقة من مصدر رسمي — يلزم تأكيدها من البلدية/المطور"
+  },
+  {
+   "severity": "WARN",
+   "code": "REG-ASSUMED",
+   "owner": "regulations-analyst",
+   "message": "«max_far» قيمة مفترضة وليست موثقة من مصدر رسمي — يلزم تأكيدها من البلدية/المطور"
+  },
+  {
+   "severity": "WARN",
+   "code": "REG-ASSUMED",
+   "owner": "regulations-analyst",
+   "message": "«max_height» قيمة مفترضة وليست موثقة من مصدر رسمي — يلزم تأكيدها من البلدية/المطور"
+  },
+  {
+   "severity": "WARN",
+   "code": "REG-ASSUMED",
+   "owner": "regulations-analyst",
+   "message": "«setbacks» قيمة مفترضة وليست موثقة من مصدر رسمي — يلزم تأكيدها من البلدية/المطور"
+  },
+  {
+   "severity": "WARN",
+   "code": "WET",
+   "owner": "architect",
+   "message": "غسيل وبياضات (الطابق الأول) فوق المجلس — يلزم عزل ومسار صرف مدروس"
+  }
+ ]
+}

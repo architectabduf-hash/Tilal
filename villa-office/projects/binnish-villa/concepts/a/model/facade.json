@@ -1,0 +1,336 @@
+{
+ "parapet": 0.6,
+ "wall_material": "wall",
+ "materials": {
+  "wall": {
+   "name": "لياسة بيضاء دافئة",
+   "color": "#ece7dc",
+   "rough": 0.85,
+   "desc": "warm white mineral render"
+  },
+  "stone": {
+   "name": "حجر كلسي محلي",
+   "color": "#c9b999",
+   "rough": 0.9,
+   "desc": "local Idlib limestone, split-face coursed"
+  },
+  "soil": {
+   "color": "#8d5340",
+   "rough": 1
+  },
+  "ground": {
+   "color": "#8d5340",
+   "rough": 1
+  },
+  "gravel": {
+   "color": "#cbbfa8",
+   "rough": 1
+  },
+  "wood": {
+   "name": "خشب معالج",
+   "color": "#8d5f3a",
+   "rough": 0.6,
+   "desc": "thermally treated timber"
+  },
+  "slab": {
+   "name": "بلاطة بيضاء",
+   "color": "#ece7dc",
+   "rough": 0.85,
+   "desc": "white rendered slab edge"
+  },
+  "column": {
+   "name": "أعمدة بلون داكن",
+   "color": "#4a4845",
+   "rough": 0.5,
+   "desc": "slim dark columns"
+  },
+  "plinth": {
+   "name": "قاعدة غائرة داكنة",
+   "color": "#6b6257",
+   "rough": 0.9,
+   "desc": "recessed dark plinth"
+  }
+ },
+ "zones": [
+  {
+   "floor": "G",
+   "rect": [
+    53.8,
+    33.83,
+    0.33,
+    3.44
+   ],
+   "mat": "wood"
+  },
+  {
+   "floor": "G",
+   "rect": [
+    49.0,
+    28.0,
+    22,
+    10.5
+   ],
+   "mat": "stone"
+  }
+ ],
+ "features": [
+  {
+   "id": "log_roof",
+   "kind": "box",
+   "rect": [
+    52.275,
+    24.2,
+    8.65,
+    1.875
+   ],
+   "z0": 6.8,
+   "z1": 7.75,
+   "mat": "wall"
+  },
+  {
+   "id": "log_west",
+   "kind": "box",
+   "rect": [
+    52.275,
+    24.2,
+    0.25,
+    1.875
+   ],
+   "z0": 3.6,
+   "z1": 6.8,
+   "mat": "wall"
+  },
+  {
+   "id": "soffit_s",
+   "kind": "box",
+   "rect": [
+    52.35,
+    24.25,
+    8.5,
+    4.62
+   ],
+   "z0": 3.53,
+   "z1": 3.6,
+   "mat": "wood"
+  },
+  {
+   "id": "soffit_n",
+   "kind": "box",
+   "rect": [
+    52.35,
+    37.53,
+    8.5,
+    1.95
+   ],
+   "z0": 3.53,
+   "z1": 3.6,
+   "mat": "wood"
+  },
+  {
+   "id": "soffit_w",
+   "kind": "box",
+   "rect": [
+    52.35,
+    33.83,
+    1.52,
+    3.7
+   ],
+   "z0": 3.53,
+   "z1": 3.6,
+   "mat": "wood"
+  },
+  {
+   "id": "fin_s",
+   "kind": "box",
+   "rect": [
+    55.0,
+    24.2,
+    0.4,
+    4.67
+   ],
+   "z0": 0,
+   "z1": 3.53,
+   "mat": "stone"
+  },
+  {
+   "id": "fin_n",
+   "kind": "box",
+   "rect": [
+    57.4,
+    37.53,
+    0.4,
+    2.37
+   ],
+   "z0": 0,
+   "z1": 3.53,
+   "mat": "stone"
+  },
+  {
+   "id": "wall_w",
+   "kind": "box",
+   "rect": [
+    44.5,
+    33.42,
+    5.37,
+    0.4
+   ],
+   "z0": 0,
+   "z1": 2.6,
+   "mat": "stone"
+  },
+  {
+   "id": "wall_e",
+   "kind": "box",
+   "rect": [
+    69.93,
+    37.12,
+    7.57,
+    0.4
+   ],
+   "z0": 0,
+   "z1": 2.6,
+   "mat": "stone"
+  },
+  {
+   "id": "canopy_s",
+   "kind": "box",
+   "rect": [
+    60.93,
+    27.65,
+    9.47,
+    1.23
+   ],
+   "z0": 3.4,
+   "z1": 3.6,
+   "mat": "wall"
+  },
+  {
+   "id": "louv_e",
+   "kind": "louvres",
+   "a": [
+    70.15,
+    29.4
+   ],
+   "b": [
+    70.15,
+    33.4
+   ],
+   "z0": 0.45,
+   "z1": 3.4,
+   "spacing": 0.4,
+   "size": [
+    0.05,
+    0.3
+   ],
+   "mat": "wood"
+  },
+  {
+   "id": "step_p1",
+   "kind": "box",
+   "rect": [
+    50.4,
+    33.95,
+    0.4,
+    3.25
+   ],
+   "z0": 0,
+   "z1": 0.3,
+   "mat": "paving"
+  },
+  {
+   "id": "step_p2",
+   "kind": "box",
+   "rect": [
+    50.0,
+    33.95,
+    0.4,
+    3.25
+   ],
+   "z0": 0,
+   "z1": 0.15,
+   "mat": "paving"
+  },
+  {
+   "id": "step_t1",
+   "kind": "box",
+   "rect": [
+    61.6,
+    25.2,
+    8.8,
+    0.4
+   ],
+   "z0": 0,
+   "z1": 0.3,
+   "mat": "paving"
+  },
+  {
+   "id": "step_t2",
+   "kind": "box",
+   "rect": [
+    61.6,
+    24.8,
+    8.8,
+    0.4
+   ],
+   "z0": 0,
+   "z1": 0.15,
+   "mat": "paving"
+  }
+ ],
+ "cameras": [
+  {
+   "id": "hero",
+   "name": "من الحديقة",
+   "eye": [
+    76.5,
+    14.5,
+    1.6
+   ],
+   "target": [
+    61.5,
+    29.5,
+    3.7
+   ],
+   "lens": 25,
+   "date": "03-21",
+   "time": 9.5,
+   "mood": "day"
+  },
+  {
+   "id": "aerial",
+   "name": "جوي",
+   "eye": [
+    88,
+    0,
+    22
+   ],
+   "target": [
+    62,
+    29,
+    1
+   ],
+   "lens": 33,
+   "date": "06-21",
+   "time": 10,
+   "mood": "day"
+  },
+  {
+   "id": "west",
+   "name": "الوصول",
+   "eye": [
+    33,
+    37.3,
+    1.7
+   ],
+   "target": [
+    53,
+    33.5,
+    3.5
+   ],
+   "lens": 27,
+   "date": "06-21",
+   "time": 16.5,
+   "mood": "day"
+  }
+ ]
+}

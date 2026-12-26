@@ -1,0 +1,44 @@
+{
+ "model_hash": "4ddff429156a",
+ "stage": "concept",
+ "errors": 0,
+ "warnings": 6,
+ "findings": [
+  {
+   "severity": "WARN",
+   "code": "REG-ASSUMED",
+   "owner": "regulations-analyst",
+   "message": "«max_coverage» قيمة مفترضة وليست موثقة من مصدر رسمي — يلزم تأكيدها من البلدية/المطور"
+  },
+  {
+   "severity": "WARN",
+   "code": "REG-ASSUMED",
+   "owner": "regulations-analyst",
+   "message": "«max_far» قيمة مفترضة وليست موثقة من مصدر رسمي — يلزم تأكيدها من البلدية/المطور"
+  },
+  {
+   "severity": "WARN",
+   "code": "REG-ASSUMED",
+   "owner": "regulations-analyst",
+   "message": "«max_height» قيمة مفترضة وليست موثقة من مصدر رسمي — يلزم تأكيدها من البلدية/المطور"
+  },
+  {
+   "severity": "WARN",
+   "code": "REG-ASSUMED",
+   "owner": "regulations-analyst",
+   "message": "«setbacks» قيمة مفترضة وليست موثقة من مصدر رسمي — يلزم تأكيدها من البلدية/المطور"
+  },
+  {
+   "severity": "WARN",
+   "code": "SIZE",
+   "owner": "architect",
+   "message": "الطابق الأرضي: الدرج الحلزوني مساحته 7.7م² والحد العملي 8م²"
+  },
+  {
+   "severity": "WARN",
+   "code": "SIZE",
+   "owner": "architect",
+   "message": "الطابق الأول: الدرج الحلزوني مساحته 7.6م² والحد العملي 8م²"
+  }
+ ]
+}

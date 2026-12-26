@@ -1,0 +1,34 @@
+[
+ {
+  "camera": "hero",
+  "name": "من الحديقة",
+  "path": "renders/base/hero.png",
+  "model_hash": "4ddff429156a",
+  "sun_altitude": 43.2,
+  "mood": "day"
+ },
+ {
+  "camera": "aerial",
+  "name": "جوي",
+  "path": "renders/base/aerial.png",
+  "model_hash": "4ddff429156a",
+  "sun_altitude": 54.4,
+  "mood": "day"
+ },
+ {
+  "camera": "west",
+  "name": "الوصول",
+  "path": "renders/base/west.png",
+  "model_hash": "4ddff429156a",
+  "sun_altitude": 38.2,
+  "mood": "day"
+ },
+ {
+  "camera": "inside",
+  "name": "المعيشة والجدار",
+  "path": "renders/base/inside.png",
+  "model_hash": "4ddff429156a",
+  "sun_altitude": 28.9,
+  "mood": "day"
+ }
+]
