@@ -72,6 +72,13 @@
      55.0
     ]
    ]
+  },
+  "wet_avoid": [
+   "west"
+  ],
+  "window_prefer": {
+   "side": "west",
+   "share": 0.7
   }
  },
  "rule_sources": {
@@ -102,11 +109,19 @@
   "setbacks": {
    "status": "assumed",
    "source": "10م من كل ضلع: الأشد بين ضابطة إدلب 2023 (10م أمامي و5م لبقية الجهات) والقرار 785 الملغى (10م جانبي وخلفي، 8م أمامي)"
+  },
+  "wet_avoid": {
+   "status": "verified",
+   "source": "طلب العميل"
+  },
+  "window_prefer": {
+   "status": "verified",
+   "source": "طلب العميل: أغلب الغرف لها شباك غربي"
   }
  },
  "wind": [
   {
-   "name": "غربية سائدة",
+   "name": "غربية محببة (العميل + محطة حلب)",
    "from": 254,
    "good": true
   },

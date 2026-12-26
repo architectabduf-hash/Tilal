@@ -363,6 +363,13 @@ def run(m, stage="design"):
             if s and math.dist((ex, ey), (t["x"], t["y"])) < canopy(t, s) / 2 + .3 and ez < s["height"] + 1:
                 add("WARN", "CAMERA", "visualizer", f"الكاميرا {c['id']} داخل تاج شجرة {s['name']}")
 
+    # ---- sun, wind and the client's own orientation rules
+    import climate
+    for sev, code, msg in climate.client_rules(m):
+        add(sev, code, "architect", msg)
+    for code, msg in climate.findings(m) if m["site"].get("lat") is not None else []:
+        add("WARN", code, "architect", msg)
+
     # ---- outputs belong to this exact model
     if stage == "final":
         h = model_hash(m)

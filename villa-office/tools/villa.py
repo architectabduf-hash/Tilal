@@ -3,6 +3,7 @@
 
   villa.py new <slug>                       create a project folder
   villa.py check <project> [--stage concept|design|final]
+  villa.py climate <project>                sun and wind measured per room -> reports/climate.md
   villa.py draw <project>                   all SVG drawings, areas, shadows
   villa.py show <project> [sheet ...]       PNG previews to look at -> drawings/png
   villa.py render <project> [camera ...] [--draft]
@@ -19,7 +20,7 @@ import vlib  # noqa: E402
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["new", "check", "draw", "show", "render", "hash", "book"])
+    ap.add_argument("cmd", choices=["new", "check", "climate", "draw", "show", "render", "hash", "book"])
     ap.add_argument("project")
     ap.add_argument("items", nargs="*")
     ap.add_argument("--stage", default="design", choices=["concept", "design", "final"])
@@ -54,6 +55,12 @@ def main():
             print(f"{f['severity']:5} [{f['owner']}] {f['code']}: {f['message']}")
         print(f"\nأخطاء: {ne} — تنبيهات: {len(F)-ne}")
         sys.exit(1 if ne else 0)
+    elif a.cmd == "climate":
+        import climate
+        t = climate.table(m)
+        (d / "reports").mkdir(exist_ok=True)
+        (d / "reports" / "climate.md").write_text("# الشمس والرياح لكل فراغ\n\n" + t + "\n", "utf-8")
+        print(t)
     elif a.cmd == "draw":
         import draw
         print("\n".join(draw.draw_all(m)))

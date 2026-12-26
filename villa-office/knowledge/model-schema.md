@@ -8,6 +8,7 @@
 `rules`: `max_coverage` و`max_far` (كسور، 0.5)، `max_height` (حتى أعلى الدروة)، `max_floors`، `room_min` اختياري `{"bedroom":[مساحة,عرض,نافذة؟]}`.
 `rules` من العميل: `max_total` (مجموع الطوابق + البلاكين العلوية) و`zone: {rect|poly}` نطاق البناء.
 `rule_sources`: لكل قاعدة ومعها `setbacks`: `{status: verified|assumed, source}`.
+`rules.wet_avoid: ["west"]` جهات ممنوعة للحمامات والغسيل · `rules.window_prefer: {side, share}` نسبة الغرف التي يجب أن يكون لها شباك على جهة. `openings[].fixed: true` زجاج لا يُفتح.
 `neighbours`: `[{rect|poly, h}]` مباني الجوار في المشهد. `wind`: `[{name, from, good}]` · `views`: `[{name, bearing, good}]`.
 
 ## plan.json
