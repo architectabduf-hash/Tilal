@@ -6,3 +6,5 @@ villa-office/projects/_example/drawings/
 villa-office/projects/_example/renders/
 villa-office/projects/_example/reports/
 villa-office/projects/_example/booklet.pdf
+villa-office/projects/**/scene.blend*
+villa-office/projects/*/concepts/*/drawings/png/
