@@ -26,7 +26,7 @@
 **أثاث** `{kind, rect, face: down|up|left|right}` و`face` جهة مقدمة القطعة: `bed sofa table counter island wardrobe desk hob basin sink wc tub shower rug tv plant car`.
 
 ## structure.json
-`system` · `columns`: `{id, x, y, w, d, floors:[…], exposed?, transfer?}` · `beams`: `{from, to, floor, depth, w}` · `cantilevers`: `{floor, length, solution}` حيث floor هو الطابق البارز.
+`system` · `columns`: `{id, x, y, w, d, floors:[…], exposed?, transfer?}` · `beams`: `{from, to, floor, depth, w}` · `cantilevers`: `{floor, length, solution}` حيث floor هو الطابق البارز · `shear_walls`: `{id, rect, dir, floors, t, note?}` جدران قص تُرسم في لوحات الأعمدة، والفتحة التي تقطع جداراً بلا `note` خطأ.
 
 ## landscape.json
 `water`: `{name, kind: pool|feature, rect|poly, depth}` · `paving`، `lawn`، `beds`: `{name, rect|poly, mat?, label?}`. عند التداخل تفوز الأولوية: ماء، أرضيات، أحواض، عشب.

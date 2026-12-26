@@ -40,6 +40,7 @@ CASES = {
     "POOL": lambda m: m["landscape"]["water"][0].update(rect=[11, 17, 9, 3]),
     "TREE": lambda m: m["landscape"]["trees"][0].update(x=12, y=25),
     "MATERIAL": lambda m: m["facade"]["features"][0].update(mat="marble"),
+    "SHEAR-OPENING": lambda m: m["structure"].update(shear_walls=[dict(id="X", rect=[o["a"][0], o["a"][1] - .1, 1, .2], floors=["G"]) for o in m["plan"]["floors"][0]["openings"]]),
     "WET-SIDE": lambda m: m["site"]["rules"].update(wet_avoid=["north", "east", "south", "west"]),
     "ROOM-MIN": lambda m: m["site"]["rules"].update(client_min=dict(majlis=dict(area=90, width=4))),
     "WINDOW-SIDE": lambda m: m["site"]["rules"].update(window_prefer=dict(side="west", share=1)),

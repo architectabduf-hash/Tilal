@@ -381,6 +381,12 @@ def floor_plan(m, i, structural=False):
         s.line((x0 - 2.4, y), (x1 + 1.6, y), "#b9b2a6", .7, "16 4 3 4")
         s.circle(x0 - 2.8, y, .38, "#fff", INK, 1.1)
         s.text(x0 - 2.8, y, chr(65 + n), 13, w=600)
+    if structural:
+        for w in m["structure"].get("shear_walls", []):
+            if f["id"] in w.get("floors", [f["id"]]):
+                g = shape(w)
+                s.poly(g, "#d98a3d", "#8a4b12", 1)
+                s.text(g.centroid.x, g.centroid.y, w["id"], 11, "#8a4b12", 600, halo="#fff")
     for c in cols:
         s.poly(col_shape(c), "#b0402c" if structural else INK, INK, 1)
         if structural:

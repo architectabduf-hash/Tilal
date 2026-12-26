@@ -145,6 +145,9 @@ def run(m, stage="design"):
                     add("WARN", "PRIVACY", "architect", f"{f['name']}: المدخل يكشف فراغاً خاصاً مباشرة ({o['id']})")
                 if o["kind"] == "door" and ln.length < (0.7 if ty & {"wc", "bath", "store"} else 0.85):
                     add("WARN", "DOOR", "architect", f"{f['name']}: الباب {o['id']} ضيق ({ln.length:.2f}م)")
+            for w in m["structure"].get("shear_walls", []):
+                if f["id"] in w.get("floors", [f["id"]]) and shape(w).intersection(ln).length > .05 and not w.get("note"):
+                    add("ERROR", "SHEAR-OPENING", "structural-engineer", f"{f['name']}: الفتحة {o['id']} تقطع جدار القص {w['id']}")
             for c in columns(m, f["id"]):
                 if col_shape(c).buffer(-0.02).intersects(ln):
                     add("ERROR", "COL-OPENING", "structural-engineer", f"{f['name']}: العمود {c['id']} يعترض الفتحة {o['id']}")
