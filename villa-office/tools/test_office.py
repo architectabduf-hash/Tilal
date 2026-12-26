@@ -74,7 +74,7 @@ for sd in vlib.SIDES:
     print("ok  " if not bad else "FAIL", f"elevation {sd}: {n} openings")
 # float noise between neighbouring rooms must not create walls inside the house
 for f in vlib.floors(base):
-    core = vlib.outer(base, f).buffer(-.3)
+    core = vlib.outer(base, f).buffer(-.3, **vlib.MITRE)
     stray = [s for s in vlib.solids(base) if s["tag"] == "wall" and s["z0"] >= f["z"] and s["z1"] <= f["z"] + f["h"] and s["poly"].intersection(core).area > .001]
     print("FAIL" if stray else "ok  ", "no stray walls", f["id"])
     stray and bad.append("stray")
